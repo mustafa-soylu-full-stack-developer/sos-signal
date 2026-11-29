@@ -2,21 +2,26 @@
 
 > Offline · Audio Morse Code · Screen Flash · Speech · 10 Languages · PWA
 
-Send emergency SOS distress signals when every second counts.
+Browser-based emergency distress tool that works without internet.
 
 ## Live Site
 
-[mustafa-soylu-full-stack-developer.github.io/sos-signal](https://mustafa-soylu-full-stack-developer.github.io/sos-signal/)
+**[mustafa-soylu-full-stack-developer.github.io/sos-signal](https://mustafa-soylu-full-stack-developer.github.io/sos-signal/)**
 
 ## Features
-- Audio SOS: Morse code (···---···) via Web Audio API
-- Screen Flash: visual SOS signal
-- Speech Synthesis: device voice broadcasts your help message
-- GPS location copy to clipboard
-- Vibration pattern on supported devices
-- Wake Lock: screen stays on while SOS is active
-- 100% Offline PWA
-- No ads, no tracking, no data collection
+
+| Feature | Description |
+|---------|-------------|
+| Audio SOS | Continuous morse code (···---···) via Web Audio API |
+| Screen Flash | 5Hz alternating flash visible at distance and in darkness |
+| Speech Synthesis | Device voice broadcasts your custom help message |
+| GPS Location | Coordinates copied to clipboard for sharing |
+| Vibration | Haptic SOS pattern on supported devices |
+| Wake Lock | Screen stays on while SOS is active |
+
+## Languages
+
+English · Turkce · Arabic · Espanol · Portugues · Russian · Chinese · Deutsch · Francais · Japanese
 
 ## Developer
 
