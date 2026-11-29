@@ -1,10 +1,10 @@
 {
   "name": "SOS Emergency Signal",
-  "short_name": "sos-signal",
-  "description": "Emergency SOS signal — audio morse code, screen flash, speech synthesis. 10 languages. Offline PWA. No ads.",
+  "short_name": "SOS Signal",
+  "description": "Emergency SOS distress signal. Audio morse code, screen flash, speech. 10 languages. Offline.",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#0a0a0a",
-  "theme_color": "#0a0a0a",
+  "background_color": "#120808",
+  "theme_color": "#120808",
   "icons": []
 }
