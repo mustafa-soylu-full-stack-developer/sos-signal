@@ -1,743 +1,864 @@
 <!DOCTYPE html>
-<html lang="en" data-lang-key="sos-signal-lang">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Emergency SOS signal — audio morse code, screen flash, speech synthesis. 10 languages. Offline PWA. No ads.">
-<meta name="keywords" content="SOS, emergency signal, morse code, distress, offline, PWA, multilingual, humanitarian">
+<meta name="description" content="Emergency SOS distress signal tool — audio morse code, screen flash, speech synthesis, GPS. 10 languages. Offline PWA. No ads.">
+<meta name="keywords" content="SOS, emergency signal, morse code, distress, offline, PWA, multilingual, humanitarian, speech synthesis, GPS">
 <meta name="author" content="Mustafa SOYLU">
 <meta property="og:title" content="SOS Emergency Signal">
-<meta property="og:description" content="Emergency SOS signal — audio morse code, screen flash, speech synthesis. 10 languages. Offline PWA. No ads.">
-<meta name="theme-color" content="#0a0a0a">
+<meta property="og:description" content="Audio morse SOS, screen flash, speech synthesis. 10 languages. Offline.">
+<meta name="theme-color" content="#120808">
 <link rel="manifest" href="manifest.json">
 <title>SOS Emergency Signal</title>
 <style>
-
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#0a0a0a;
-  --surface:#111;
-  --surface2:#161616;
-  --border:#222;
-  --border2:#2a2a2a;
-  --text:#e2e2e2;
-  --muted:#777;
-  --muted2:#555;
-  --radius:8px;
-  --max:900px;
+  --bg:#120808;--bg2:#1a0d0d;--bg3:#1f1010;
+  --border:#2d1515;--border2:#3a1a1a;
+  --text:#e8d4d4;--text2:#a07070;
+  --red:#dc2626;--red2:#ef4444;--red3:#fca5a5;
+  --amber:#f59e0b;
+  --radius:6px;--max:900px;
 }
 html{scroll-behavior:smooth}
-body{
-  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,Arial,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  line-height:1.75;
-  font-size:15px;
-}
-a{color:inherit;text-decoration:none}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.75;font-size:15px}
+a{color:var(--red2)}a:hover{color:var(--red3)}
 
-/* ── HEADER ── */
-.site-header{
-  background:var(--surface);
-  border-bottom:1px solid var(--border);
-  position:sticky;top:0;z-index:200;
-}
-.header-inner{
-  max-width:var(--max);margin:0 auto;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:14px 24px;
-  gap:12px;
-}
-.site-logo{
-  font-size:1rem;font-weight:700;
-  letter-spacing:.02em;
-  white-space:nowrap;
-}
-.offline-pill{
-  font-size:.72rem;font-weight:600;
-  border:1px solid;
-  padding:3px 11px;border-radius:20px;
-  white-space:nowrap;flex-shrink:0;
-}
+.site-nav{background:var(--bg2);border-bottom:1px solid var(--border2);position:sticky;top:0;z-index:300}
+.nav-inner{max-width:var(--max);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:52px}
+.nav-brand{font-size:.95rem;font-weight:700;color:var(--red2);letter-spacing:.03em}
+.nav-badge{font-size:.7rem;font-weight:600;border:1px solid var(--red);color:var(--red);padding:3px 10px;border-radius:20px}
 
-/* ── LANG BAR ── */
-.lang-bar{
-  background:var(--surface2);
-  border-bottom:1px solid var(--border);
-  padding:10px 24px;
-}
-.lang-bar-inner{
-  max-width:var(--max);margin:0 auto;
-  display:flex;flex-wrap:wrap;gap:6px;
-}
-.lang-btn{
-  background:var(--surface);
-  border:1px solid var(--border2);
-  color:var(--muted);
-  padding:5px 14px;
-  border-radius:20px;
-  cursor:pointer;
-  font-size:.8rem;
-  font-weight:500;
-  transition:all .18s;
-  line-height:1.4;
-}
-.lang-btn:hover{color:var(--text);border-color:#444;background:#1a1a1a}
-.lang-btn.active{
-  color:#fff;
-  font-weight:600;
-  border-color:transparent;
-}
+.lang-bar{background:var(--bg3);border-bottom:1px solid var(--border);padding:10px 24px}
+.lang-bar-inner{max-width:var(--max);margin:0 auto;display:flex;gap:6px;flex-wrap:wrap}
+.lang-btn{background:transparent;border:1px solid var(--border2);color:var(--text2);padding:5px 13px;border-radius:20px;cursor:pointer;font-size:.78rem;font-weight:500;transition:all .15s;white-space:nowrap}
+.lang-btn:hover{border-color:var(--red);color:var(--text)}
+.lang-btn.active{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
 
-/* ── LANG CONTENT ── */
-.lang-content{display:none}
-.lang-content.active{display:block}
+.lang-content{display:none}.lang-content.active{display:block}
 
-/* ── MAIN ── */
-main{max-width:var(--max);margin:0 auto;padding:40px 24px 80px}
+.page-hero{background:var(--bg2);border-bottom:1px solid var(--border2);padding:48px 24px 36px;text-align:center}
+.hero-eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:16px}
+.hero-title{font-size:clamp(1.8rem,5vw,2.8rem);font-weight:800;color:var(--red3);letter-spacing:-.02em;line-height:1.15;margin-bottom:12px}
+.hero-tagline{font-size:.9rem;color:var(--text2);max-width:600px;margin:0 auto}
 
-/* ── HERO ── */
-.hero{
-  text-align:center;
-  padding:52px 24px 44px;
-  border-bottom:1px solid var(--border);
-  margin-bottom:36px;
-}
-.hero-tag{
-  display:inline-block;
-  font-size:.72rem;font-weight:700;
-  letter-spacing:.08em;text-transform:uppercase;
-  border:1px solid;
-  padding:4px 14px;border-radius:20px;
-  margin-bottom:20px;
-}
-.hero h1{
-  font-size:clamp(1.8rem,5vw,2.8rem);
-  font-weight:800;
-  line-height:1.2;
-  margin-bottom:14px;
-  letter-spacing:-.02em;
-}
-.hero .subtitle{
-  font-size:1.05rem;
-  font-weight:500;
-  margin-bottom:14px;
-}
-.hero .intro{
-  font-size:.93rem;
-  color:var(--muted);
-  max-width:620px;
-  margin:0 auto;
-  line-height:1.8;
-}
-.hero-actions{
-  display:flex;gap:12px;justify-content:center;
-  flex-wrap:wrap;margin-top:28px;
-}
-.btn-gh{
-  display:inline-flex;align-items:center;gap:8px;
-  background:#1a1a1a;border:1px solid #333;
-  color:#e2e2e2;
-  padding:10px 22px;border-radius:var(--radius);
-  font-size:.88rem;font-weight:600;
-  transition:all .18s;
-  text-decoration:none;
-}
-.btn-gh:hover{background:#222;border-color:#555}
+.page-main{max-width:var(--max);margin:0 auto;padding:32px 24px 48px}
 
-/* ── SECTION CARDS ── */
-.section-grid{display:flex;flex-direction:column;gap:14px;margin-bottom:32px}
-.card{
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-  overflow:hidden;
-}
-.card-head{
-  padding:14px 20px;
-  border-bottom:1px solid var(--border);
-  display:flex;align-items:center;gap:10px;
-}
-.card-title{
-  font-size:.88rem;font-weight:700;
-  letter-spacing:.03em;text-transform:uppercase;
-}
-.card-body{padding:18px 20px}
-.item-list{list-style:none;display:flex;flex-direction:column;gap:8px}
-.item-list li{
-  padding:9px 14px 9px 36px;
-  background:var(--bg);
-  border-radius:6px;
-  border-left:3px solid;
-  font-size:.88rem;
-  line-height:1.65;
-  position:relative;
-}
-.item-list li::before{
-  content:'';
-  position:absolute;left:12px;top:50%;
-  transform:translateY(-50%);
-  width:6px;height:6px;
-  border-radius:50%;
-  background:currentColor;
-  opacity:.6;
-}
+/* Signal Panel */
+.signal-panel{background:var(--bg2);border:2px solid var(--border2);border-radius:var(--radius);padding:28px;margin-bottom:24px}
+.signal-status{min-height:22px;font-size:.85rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--amber);margin-bottom:20px;text-align:center}
+.signal-buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+.btn-activate{background:var(--red);color:#fff;border:none;padding:14px 40px;font-size:1rem;font-weight:700;border-radius:var(--radius);cursor:pointer;letter-spacing:.04em;transition:all .15s}
+.btn-activate:hover{background:var(--red2);transform:scale(1.02)}
+.btn-stop-sig{background:transparent;border:1px solid var(--border2);color:var(--text2);padding:14px 28px;font-size:.9rem;font-weight:600;border-radius:var(--radius);cursor:pointer;transition:all .15s}
+.btn-stop-sig:hover{border-color:#555;color:var(--text)}
+.controls-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.ctrl-item{display:flex;flex-direction:column;gap:6px}
+.ctrl-label{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text2)}
+input[type=range]{width:100%;accent-color:var(--red);cursor:pointer}
+.action-buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.btn-action{background:var(--bg3);border:1px solid var(--border2);color:var(--text2);padding:10px 8px;border-radius:var(--radius);cursor:pointer;font-size:.78rem;font-weight:600;transition:all .15s;text-align:center}
+.btn-action:hover{border-color:var(--red);color:var(--text);background:var(--bg2)}
+.msg-wrap{display:flex;flex-direction:column;gap:6px}
+textarea{width:100%;background:#0d0505;border:1px solid var(--border2);color:var(--text);border-radius:var(--radius);padding:10px 12px;font-size:.85rem;resize:vertical;font-family:inherit;line-height:1.6}
 
-/* ── FOOTER ── */
-.site-footer{
-  border-top:1px solid var(--border);
-  margin-top:40px;padding:28px 0;
-  text-align:center;
-  color:var(--muted);
-  font-size:.82rem;
-}
-.credit{margin-top:10px;font-size:.8rem}
-.credit a{color:#888;text-decoration:none;border-bottom:1px solid #333;padding-bottom:1px}
-.credit a:hover{color:#ccc;border-color:#666}
+/* Morse visual */
+.morse-panel{display:flex;flex-direction:column;align-items:center;gap:14px;padding:20px;background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius);margin-bottom:24px}
+.morse-label{font-size:1.4rem;font-weight:800;letter-spacing:.4em;color:var(--red3)}
+.morse-dots{display:flex;align-items:center;gap:5px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--red)}
+.dash{width:28px;height:10px;border-radius:5px;background:var(--red)}
+.gap{width:16px}
 
-/* ── FEATURE PILL ROW ── */
-.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
-.pill{
-  font-size:.75rem;font-weight:600;
-  padding:4px 12px;border-radius:20px;
-  border:1px solid;
-  letter-spacing:.03em;
-}
+/* Info grid */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.info-card{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius);padding:20px}
+.info-card h3{font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.how-list{display:flex;flex-direction:column;gap:0}
+.how-row{display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid var(--border);padding:9px 0}
+.how-row:last-child{border-bottom:none}
+.how-term{font-size:.78rem;font-weight:700;color:var(--red2);padding-right:12px}
+.how-def{font-size:.82rem;color:var(--text2);line-height:1.6}
+.plain-list{list-style:none;display:flex;flex-direction:column;gap:7px}
+.plain-list li{font-size:.82rem;color:var(--text2);padding-left:14px;position:relative;line-height:1.65}
+.plain-list li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--red)}
+.num-table{width:100%;border-collapse:collapse}
+.num-table tr{border-bottom:1px solid var(--border)}
+.num-table tr:last-child{border-bottom:none}
+.num-country{font-size:.8rem;color:var(--text2);padding:7px 12px 7px 0;width:45%}
+.num-val{font-size:.85rem;font-weight:700;color:var(--red3);padding:7px 0}
 
-/* ── CODE BLOCK ── */
-.code-block{
-  background:#0d0d0d;
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-  overflow:hidden;
-  margin:16px 0;
-}
-.code-head{
-  background:var(--surface);
-  padding:8px 16px;
-  font-size:.75rem;font-weight:600;
-  color:var(--muted);
-  border-bottom:1px solid var(--border);
-  letter-spacing:.05em;text-transform:uppercase;
-}
-.code-body{
-  padding:16px;
-  overflow-x:auto;
-}
-.code-body code{
-  font-family:'Fira Code','Cascadia Code','JetBrains Mono',Consolas,monospace;
-  font-size:.8rem;line-height:1.7;
-  color:#c8b8f8;
-  white-space:pre;
-}
+.page-footer{background:var(--bg2);border-top:1px solid var(--border2);padding:28px 24px;text-align:center;font-size:.8rem;color:var(--text2)}
+.footer-credit{margin-top:8px}.footer-credit a{color:var(--red2)}
 
-/* ── SOS PANEL ── */
-.sos-panel{
-  border:2px solid;
-  border-radius:var(--radius);
-  padding:28px 24px;
-  text-align:center;
-  margin-bottom:20px;
+@media(max-width:680px){
+  .info-grid{grid-template-columns:1fr}
+  .controls-row{grid-template-columns:1fr}
+  .action-buttons{grid-template-columns:1fr}
+  .signal-buttons{flex-direction:column}
+  .btn-activate,.btn-stop-sig{width:100%}
 }
-.sos-status{
-  min-height:24px;font-size:.88rem;font-weight:600;
-  margin-bottom:20px;letter-spacing:.03em;
-}
-.btn-sos{
-  font-size:1rem;font-weight:700;
-  padding:14px 36px;border-radius:var(--radius);
-  border:none;cursor:pointer;
-  margin:0 6px 8px;
-  transition:all .18s;
-  letter-spacing:.03em;
-}
-.btn-stop{
-  font-size:.9rem;font-weight:600;
-  padding:14px 28px;border-radius:var(--radius);
-  border:1px solid #333;
-  background:transparent;color:#888;
-  cursor:pointer;margin:0 6px 8px;
-  transition:all .18s;
-}
-.btn-stop:hover{color:#ccc;border-color:#555}
-.ctrl-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
-.ctrl-box{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:var(--radius);padding:14px 16px;
-}
-.ctrl-box label{font-size:.75rem;color:var(--muted);display:block;margin-bottom:8px;text-transform:uppercase;letter-spacing:.05em}
-input[type=range]{width:100%;accent-color:currentColor}
-.action-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
-.btn-action{
-  background:var(--surface);border:1px solid var(--border2);
-  color:var(--muted);
-  padding:11px 8px;border-radius:var(--radius);
-  cursor:pointer;font-size:.8rem;font-weight:600;
-  transition:all .18s;text-align:center;
-  letter-spacing:.02em;
-}
-.btn-action:hover{color:var(--text);border-color:#444;background:#1a1a1a}
-.speak-wrap{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:var(--radius);padding:14px 16px;margin-bottom:14px;
-}
-.speak-wrap label{font-size:.75rem;color:var(--muted);display:block;margin-bottom:8px;text-transform:uppercase;letter-spacing:.05em}
-textarea{
-  width:100%;background:#0a0a0a;border:1px solid var(--border);
-  color:var(--text);border-radius:6px;padding:10px 12px;
-  font-size:.85rem;resize:vertical;font-family:inherit;line-height:1.6;
-}
-.morse-display{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:var(--radius);padding:20px;
-  text-align:center;margin-bottom:14px;
-}
-.morse-code{
-  font-size:1.6rem;letter-spacing:6px;
-  font-weight:700;margin-bottom:8px;
-}
-.morse-desc{font-size:.82rem;color:var(--muted)}
-
-/* ── DHASH / FLOW ── */
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
-.info-card{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:var(--radius);overflow:hidden;
-}
-.info-card-head{
-  background:var(--surface2);border-bottom:1px solid var(--border);
-  padding:10px 16px;font-size:.78rem;font-weight:700;
-  text-transform:uppercase;letter-spacing:.06em;color:var(--muted);
-}
-.info-card-body{padding:16px}
-.step-list{list-style:none;display:flex;flex-direction:column;gap:8px}
-.step-item{display:flex;align-items:center;gap:10px;font-size:.83rem}
-.step-num{
-  width:24px;height:24px;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  font-size:.7rem;font-weight:700;flex-shrink:0;
-  border:1px solid;
-}
-.dist-row{display:flex;align-items:center;gap:10px;font-size:.83rem;margin-bottom:6px}
-.dist-badge{
-  min-width:40px;text-align:center;
-  padding:3px 8px;border-radius:6px;
-  font-weight:700;font-size:.75rem;
-}
-
-/* ── FLOW STEPS ── */
-.flow-wrap{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:var(--radius);padding:20px;margin-bottom:20px;
-}
-.flow-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:16px;text-align:center}
-.flow-steps{
-  display:flex;flex-wrap:wrap;align-items:center;
-  justify-content:center;gap:6px;
-}
-.flow-step{
-  background:var(--surface2);border:1px solid var(--border2);
-  border-radius:6px;padding:8px 14px;
-  font-size:.78rem;font-weight:600;
-  text-align:center;
-}
-.flow-arrow{color:var(--muted2);font-weight:700;padding:0 2px}
-
-/* ── CRUD GRID ── */
-.crud-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:20px}
-.crud-card{
-  background:var(--surface);border:1px solid;
-  border-radius:var(--radius);padding:16px;
-}
-.crud-op{
-  font-size:.7rem;font-weight:700;letter-spacing:.1em;
-  text-transform:uppercase;margin-bottom:10px;
-}
-.crud-card code{
-  font-family:'Fira Code',Consolas,monospace;
-  font-size:.75rem;background:#0a0a0a;
-  padding:7px 10px;border-radius:4px;
-  display:block;line-height:1.5;
-}
-
-@media(max-width:620px){
-  .header-inner{padding:12px 16px}
-  .lang-bar{padding:10px 16px}
-  main{padding:28px 16px 60px}
-  .ctrl-row,.action-row,.two-col,.crud-grid{grid-template-columns:1fr}
-  .hero{padding:36px 16px 32px}
-}
-
-/* Accent overrides */
-:root{--accent:#dc2626;--accent-text:#fff;}
-.hero h1{color:var(--accent)}
-.hero .subtitle{color:var(--accent)}
-.hero-tag{border-color:var(--accent);color:var(--accent)}
-.hero-tag{opacity:.9}
-.site-logo{color:var(--accent)}
-.offline-pill{border-color:var(--accent);color:var(--accent)}
-.lang-btn.active{background:var(--accent);color:var(--accent-text)}
-.card-head{border-left:3px solid var(--accent)}
-.card-title{color:var(--accent)}
-.item-list li{border-left-color:var(--accent);color:var(--text)}
-.item-list li::before{background:var(--accent)}
-.pill{border-color:var(--accent);color:var(--accent)}
 </style>
 </head>
 <body>
-
-<header class="site-header">
-  <div class="header-inner">
-    <span class="site-logo">SOS Signal</span>
-    <span class="offline-pill">Works Offline</span>
+<nav class="site-nav">
+  <div class="nav-inner">
+    <span class="nav-brand">SOS Emergency Signal</span>
+    <span class="nav-badge">Offline · 10 Languages</span>
   </div>
-</header>
-
+</nav>
 <div class="lang-bar">
   <div class="lang-bar-inner">
-    <button class="lang-btn" data-lang="en">🇬🇧 English</button>
-    <button class="lang-btn" data-lang="tr">🇹🇷 Türkçe</button>
-    <button class="lang-btn" data-lang="ar">🇸🇦 العربية</button>
-    <button class="lang-btn" data-lang="es">🇪🇸 Español</button>
-    <button class="lang-btn" data-lang="pt">🇧🇷 Português</button>
-    <button class="lang-btn" data-lang="ru">🇷🇺 Русский</button>
-    <button class="lang-btn" data-lang="zh">🇨🇳 中文</button>
-    <button class="lang-btn" data-lang="de">🇩🇪 Deutsch</button>
-    <button class="lang-btn" data-lang="fr">🇫🇷 Français</button>
-    <button class="lang-btn" data-lang="ja">🇯🇵 日本語</button>
+    <button class="lang-btn" data-lang="en">&#127468;&#127463; English</button>
+<button class="lang-btn" data-lang="tr">&#127481;&#127479; Türkçe</button>
+<button class="lang-btn" data-lang="ar">&#127462;&#127479; العربية</button>
+<button class="lang-btn" data-lang="es">&#127466;&#127480; Español</button>
+<button class="lang-btn" data-lang="pt">&#127463;&#127479; Português</button>
+<button class="lang-btn" data-lang="ru">&#127479;&#127482; Русский</button>
+<button class="lang-btn" data-lang="zh">&#127464;&#127475; 中文</button>
+<button class="lang-btn" data-lang="de">&#127465;&#127466; Deutsch</button>
+<button class="lang-btn" data-lang="fr">&#127467;&#127479; Français</button>
+<button class="lang-btn" data-lang="ja">&#127471;&#127477; 日本語</button>
   </div>
 </div>
 
-<main>
-  
-        <div class="lang-content" id="lang-en">
-          <div class="hero">
-            <div class="hero-tag">Offline · Audio · Flash · Speech · PWA</div>
-            <h1>SOS Emergency Signal</h1>
-            <p class="subtitle">Send distress signals when every second counts.</p>
-            <p class="intro">Activate audio morse code (···---···), screen flash, speech synthesis, and vibration — without internet.</p>
-            <div class="pill-row"><span class="pill">Morse Code</span><span class="pill">Screen Flash</span><span class="pill">Speech</span><span class="pill">Vibration</span><span class="pill">GPS</span></div>
-            
+        <div class="lang-content" id="lang-en" data-dir="ltr">
+          <div class="page-hero" dir="ltr">
+            <div class="hero-eyebrow">Emergency Tool · Offline · English</div>
+            <h1 class="hero-title">SOS Emergency Signal</h1>
+            <p class="hero-tagline">Audio morse code · Screen flash · Speech synthesis · GPS location</p>
           </div>
-          
-            <div class="sos-panel" style="border-color:#dc2626">
-              <div class="sos-status" id="sos-status-en"></div>
-              <button class="btn-sos" id="btn-start-en" style="background:#dc2626;color:#fff">ACTIVATE SOS</button>
-              <button class="btn-stop" id="btn-stop-en">STOP</button>
+          <main class="page-main" dir="ltr">
+            
+        <div class="signal-panel">
+          <div class="signal-status" id="status-en"></div>
+          <div class="signal-buttons">
+            <button class="btn-activate" id="btn-on-en">Activate SOS</button>
+            <button class="btn-stop-sig" id="btn-off-en">Stop</button>
+          </div>
+          <div class="controls-row">
+            <div class="ctrl-item">
+              <label class="ctrl-label">Volume</label>
+              <input type="range" id="vol-en" min="0.1" max="1" step="0.1" value="0.8">
             </div>
-            <div class="ctrl-row">
-              <div class="ctrl-box" style="--accent:#dc2626">
-                <label>Volume</label>
-                <input type="range" id="vol-en" min="0.1" max="1" step="0.1" value="0.8" style="accent-color:#dc2626">
-              </div>
-              <div class="ctrl-box">
-                <label>Signal Speed</label>
-                <input type="range" id="spd-en" min="0.5" max="2" step="0.1" value="1" style="accent-color:#dc2626">
-              </div>
+            <div class="ctrl-item">
+              <label class="ctrl-label">Speed</label>
+              <input type="range" id="spd-en" min="0.5" max="2" step="0.1" value="1">
             </div>
-            <div class="action-row">
-              <button class="btn-action" onclick="speakMsg('en')">Speak Help Message</button>
-              <button class="btn-action" onclick="startFlash()">Screen Flash SOS</button>
-              <button class="btn-action" onclick="copyLoc('en','Location copied!','Location unavailable.')">Copy Location</button>
+          </div>
+          <div class="action-buttons">
+            <button class="btn-action" id="btn-speak-en">Broadcast Voice Message</button>
+            <button class="btn-action" id="btn-flash-en">Screen Flash</button>
+            <button class="btn-action" id="btn-loc-en">Copy GPS Location</button>
+          </div>
+          <div class="msg-wrap">
+            <label class="ctrl-label">Voice message text:</label>
+            <textarea id="msg-en" rows="2" spellcheck="false">HELP! Emergency assistance needed. Please call emergency services immediately. SOS.</textarea>
+          </div>
+        </div>
+        <div class="morse-panel">
+          <div class="morse-label">S &nbsp; O &nbsp; S</div>
+          <div class="morse-dots">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="gap"></span>
+            <span class="dash"></span><span class="dash"></span><span class="dash"></span>
+            <span class="gap"></span>
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+        </div>
+            
+            <div class="info-grid">
+              <section class="info-card">
+                <h3>How to use</h3>
+                <div class="how-list"><div class="how-row"><div class="how-term">Activate SOS</div><div class="how-def">Press the button to start continuous audio morse code (···---···) through the device speaker. The screen stays on automatically.</div></div><div class="how-row"><div class="how-term">Screen Flash</div><div class="how-def">Triggers alternating white/black screen flashes at 5Hz — visible at distance and in darkness.</div></div><div class="how-row"><div class="how-term">Voice Message</div><div class="how-def">Uses the device's built-in speech synthesis to broadcast your help message aloud.</div></div><div class="how-row"><div class="how-term">GPS Location</div><div class="how-def">Requests device GPS and copies the coordinates to clipboard for sharing via SMS or any app.</div></div><div class="how-row"><div class="how-term">Vibration</div><div class="how-def">Supported devices vibrate in SOS pattern simultaneously with audio.</div></div></div>
+              </section>
+              <section class="info-card">
+                <h3>SOS Morse Code</h3>
+                <ul class="plain-list"><li>Pattern: · · · &nbsp; — — — &nbsp; · · · &nbsp; (3 dots · 3 dashes · 3 dots)</li><li>International distress signal since the 1906 Berlin Radiotelegraph Convention.</li><li>Chosen because it is easy to transmit and impossible to confuse.</li><li>Repeat continuously until rescued.</li></ul>
+              </section>
+              <section class="info-card">
+                <h3>Emergency Tips</h3>
+                <ul class="plain-list"><li>International emergency number: 112 — works in most countries worldwide.</li><li>If lost: stay where you are. Rescuers search the last known location first.</li><li>Three of anything signals distress: 3 flashes, 3 sounds, 3 fires.</li><li>Conserve battery: lower screen brightness, disable WiFi and Bluetooth.</li><li>Text messages often go through weak signals when voice calls fail.</li></ul>
+              </section>
+              <section class="info-card">
+                <h3>Emergency Numbers</h3>
+                <table class="num-table"><tbody><tr><td class="num-country">International</td><td class="num-val">112</td></tr><tr><td class="num-country">USA / Canada</td><td class="num-val">911</td></tr><tr><td class="num-country">UK</td><td class="num-val">999</td></tr><tr><td class="num-country">Turkey</td><td class="num-val">112</td></tr><tr><td class="num-country">Germany / France</td><td class="num-val">112</td></tr><tr><td class="num-country">Japan</td><td class="num-val">119 (fire/med) · 110 (police)</td></tr><tr><td class="num-country">China</td><td class="num-val">120 (med) · 119 (fire) · 110 (police)</td></tr><tr><td class="num-country">Australia</td><td class="num-val">000</td></tr></tbody></table>
+              </section>
             </div>
-            <div class="speak-wrap">
-              <label>Custom message to speak</label>
-              <textarea id="msg-en" rows="2">HELP! I need emergency assistance. Please call emergency services. SOS.</textarea>
-            </div>
-            <div class="morse-display">
-              <div class="morse-code" style="color:#dc2626">· · · &nbsp;— — —&nbsp; · · ·</div>
-              <div class="morse-desc">S &nbsp;&nbsp; O &nbsp;&nbsp; S &nbsp;—&nbsp; International distress signal</div>
-            </div>
-          <div class="section-grid"><div class="card"><div class="card-head"><span class="card-title">How to Use</span></div><div class="card-body"><ul class="item-list"><li>Press ACTIVATE SOS to broadcast morse code audio (···---···) through your device speaker.</li><li>Screen Flash sends a visual SOS signal — visible at night or long distances.</li><li>Speak Help Message uses your device's voice synthesis to call for help.</li><li>Copy Location copies your GPS coordinates to clipboard for sharing.</li><li>Screen stays on while SOS is active — wake lock is engaged automatically.</li></ul></div></div><div class="card"><div class="card-head"><span class="card-title">SOS in Morse Code</span></div><div class="card-body"><ul class="item-list"><li>Pattern: · · ·  — — —  · · ·  (3 dots, 3 dashes, 3 dots)</li><li>Internationally recognized distress signal since 1905.</li><li>Repeat continuously until rescued.</li></ul></div></div><div class="card"><div class="card-head"><span class="card-title">Emergency Tips</span></div><div class="card-body"><ul class="item-list"><li>International emergency number: 112 — works in most countries.</li><li>If lost: stay where you are — rescuers search last known location.</li><li>Signal in groups of 3: 3 flashes, 3 sounds, 3 movements = distress.</li><li>Conserve battery: lower screen brightness, turn off WiFi and Bluetooth.</li><li>Text instead of calling when possible — texts use less power.</li></ul></div></div></div>
-          <footer class="site-footer">
-            <p>No ads · No tracking · Works offline</p>
-            <div class="credit">
-  Developed by <strong>Mustafa SOYLU</strong>
-  &nbsp;&middot;&nbsp;
-  <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X (Twitter)</a>
-</div>
+          </main>
+          <footer class="page-footer">
+            <p>No ads · No tracking · No data collection · Works offline</p>
+            <p class="footer-credit">Developed by <strong>Mustafa SOYLU</strong>
+              &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
+              &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
+              &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
+            </p>
           </footer>
         </div>
-
-        <div class="lang-content" id="lang-tr">
-          <div class="hero">
-            <div class="hero-tag">Çevrimdışı · Ses · Flaş · Konuşma · PWA</div>
-            <h1>SOS Acil Sinyal</h1>
-            <p class="subtitle">Her saniyenin önemli olduğu anlarda distres sinyali gönder.</p>
-            <p class="intro">Ses mors kodu, ekran flaşı, konuşma sentezi ve titreşim — internet olmadan.</p>
-            <div class="pill-row"><span class="pill">Mors Kodu</span><span class="pill">Ekran Flaşı</span><span class="pill">Konuşma</span><span class="pill">Titreşim</span><span class="pill">GPS</span></div>
-            
+        <div class="lang-content" id="lang-tr" data-dir="ltr">
+          <div class="page-hero" dir="ltr">
+            <div class="hero-eyebrow">Emergency Tool · Offline · Türkçe</div>
+            <h1 class="hero-title">SOS Acil Sinyal</h1>
+            <p class="hero-tagline">Ses mors kodu · Ekran flaşı · Konuşma sentezi · GPS konum</p>
           </div>
-          
-            <div class="sos-panel" style="border-color:#dc2626">
-              <div class="sos-status" id="sos-status-tr"></div>
-              <button class="btn-sos" id="btn-start-tr" style="background:#dc2626;color:#fff">SOS AKTİF ET</button>
-              <button class="btn-stop" id="btn-stop-tr">DURDUR</button>
+          <main class="page-main" dir="ltr">
+            
+        <div class="signal-panel">
+          <div class="signal-status" id="status-tr"></div>
+          <div class="signal-buttons">
+            <button class="btn-activate" id="btn-on-tr">SOS Başlat</button>
+            <button class="btn-stop-sig" id="btn-off-tr">Durdur</button>
+          </div>
+          <div class="controls-row">
+            <div class="ctrl-item">
+              <label class="ctrl-label">Ses</label>
+              <input type="range" id="vol-tr" min="0.1" max="1" step="0.1" value="0.8">
             </div>
-            <div class="ctrl-row">
-              <div class="ctrl-box"><label>Ses Seviyesi</label><input type="range" id="vol-tr" min="0.1" max="1" step="0.1" value="0.8" style="accent-color:#dc2626"></div>
-              <div class="ctrl-box"><label>Sinyal Hızı</label><input type="range" id="spd-tr" min="0.5" max="2" step="0.1" value="1" style="accent-color:#dc2626"></div>
+            <div class="ctrl-item">
+              <label class="ctrl-label">Hız</label>
+              <input type="range" id="spd-tr" min="0.5" max="2" step="0.1" value="1">
             </div>
-            <div class="action-row">
-              <button class="btn-action" onclick="speakMsg('tr')">Yardım Mesajını Söyle</button>
-              <button class="btn-action" onclick="startFlash()">Ekran Flaşı</button>
-              <button class="btn-action" onclick="copyLoc('tr','Konum kopyalandı!','Konum alınamıyor.')">Konumu Kopyala</button>
+          </div>
+          <div class="action-buttons">
+            <button class="btn-action" id="btn-speak-tr">Sesli Mesaj Yayınla</button>
+            <button class="btn-action" id="btn-flash-tr">Ekran Flaşı</button>
+            <button class="btn-action" id="btn-loc-tr">GPS Konumunu Kopyala</button>
+          </div>
+          <div class="msg-wrap">
+            <label class="ctrl-label">Sesli mesaj metni:</label>
+            <textarea id="msg-tr" rows="2" spellcheck="false">İMDAT! Acil yardım gerekiyor. Lütfen hemen 112 arayın. SOS.</textarea>
+          </div>
+        </div>
+        <div class="morse-panel">
+          <div class="morse-label">S &nbsp; O &nbsp; S</div>
+          <div class="morse-dots">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="gap"></span>
+            <span class="dash"></span><span class="dash"></span><span class="dash"></span>
+            <span class="gap"></span>
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+        </div>
+            
+            <div class="info-grid">
+              <section class="info-card">
+                <h3>Nasıl Kullanılır</h3>
+                <div class="how-list"><div class="how-row"><div class="how-term">SOS Başlat</div><div class="how-def">Cihaz hoparlöründen sürekli ses mors kodu (···---···) başlatmak için düğmeye bas. Ekran otomatik açık kalır.</div></div><div class="how-row"><div class="how-term">Ekran Flaşı</div><div class="how-def">Uzaktan ve karanlıkta görünür 5Hz beyaz/siyah ekran flaşları tetikler.</div></div><div class="how-row"><div class="how-term">Sesli Mesaj</div><div class="how-def">Yardım mesajını yüksek sesle yayınlamak için cihazın yerleşik ses sentezini kullanır.</div></div><div class="how-row"><div class="how-term">GPS Konumu</div><div class="how-def">Cihaz GPS'ini ister ve koordinatları SMS veya herhangi bir uygulama ile paylaşmak üzere panoya kopyalar.</div></div><div class="how-row"><div class="how-term">Titreşim</div><div class="how-def">Desteklenen cihazlar ses ile eş zamanlı SOS deseninde titreşir.</div></div></div>
+              </section>
+              <section class="info-card">
+                <h3>Mors Kodunda SOS</h3>
+                <ul class="plain-list"><li>Desen: · · · &nbsp; — — — &nbsp; · · · &nbsp; (3 nokta · 3 çizgi · 3 nokta)</li><li>1906 Berlin Radyotelegraf Sözleşmesinden bu yana uluslararası distres sinyali.</li><li>Kolayca iletilebildiği ve karıştırılamadığı için seçildi.</li><li>Kurtarılana kadar sürekli tekrar et.</li></ul>
+              </section>
+              <section class="info-card">
+                <h3>Acil Durum İpuçları</h3>
+                <ul class="plain-list"><li>Uluslararası acil numara: 112 — dünya genelinde çoğu ülkede geçerli.</li><li>Kaybolursan: Olduğun yerde kal. Kurtarıcılar önce son bilinen konumu arar.</li><li>Her şeyin üçü tehlike sinyali verir: 3 flaş, 3 ses, 3 ateş.</li><li>Pili koru: ekran parlaklığını düşür, WiFi ve Bluetooth'u kapat.</li><li>SMS mesajları, sesli aramalar başarısız olduğunda zayıf sinyallerde bile iletilir.</li></ul>
+              </section>
+              <section class="info-card">
+                <h3>Acil Numaralar</h3>
+                <table class="num-table"><tbody><tr><td class="num-country">Uluslararası</td><td class="num-val">112</td></tr><tr><td class="num-country">Türkiye</td><td class="num-val">112</td></tr><tr><td class="num-country">ABD / Kanada</td><td class="num-val">911</td></tr><tr><td class="num-country">UK</td><td class="num-val">999</td></tr><tr><td class="num-country">Almanya / Fransa</td><td class="num-val">112</td></tr><tr><td class="num-country">Japonya</td><td class="num-val">119 (itfaiye/sağlık) · 110 (polis)</td></tr><tr><td class="num-country">Çin</td><td class="num-val">120 (sağlık) · 119 (itfaiye) · 110 (polis)</td></tr><tr><td class="num-country">Avustralya</td><td class="num-val">000</td></tr></tbody></table>
+              </section>
             </div>
-            <div class="speak-wrap">
-              <label>Konuşulacak mesaj</label>
-              <textarea id="msg-tr" rows="2">İMDAT! Acil yardıma ihtiyacım var. Lütfen 112 yi arayın. SOS.</textarea>
-            </div>
-            <div class="morse-display">
-              <div class="morse-code" style="color:#dc2626">· · · &nbsp;— — —&nbsp; · · ·</div>
-              <div class="morse-desc">S &nbsp;&nbsp; O &nbsp;&nbsp; S</div>
-            </div>
-          <div class="section-grid"><div class="card"><div class="card-head"><span class="card-title">Nasıl Kullanılır</span></div><div class="card-body"><ul class="item-list"><li>SOS AKTİF ET düğmesine bas — cihaz hoparlöründen mors kodu sesi yayınlanır.</li><li>Ekran Flaşı gece veya uzaktan görülebilen görsel SOS sinyali gönderir.</li><li>Yardım Mesajını Söyle — cihazın ses sentezi ile yardım çağrısı yapar.</li><li>Konumu Kopyala — GPS koordinatlarını panoya kopyalar.</li></ul></div></div><div class="card"><div class="card-head"><span class="card-title">Mors Kodunda SOS</span></div><div class="card-body"><ul class="item-list"><li>Desen: · · ·  — — —  · · ·  (3 nokta, 3 çizgi, 3 nokta)</li><li>1905'ten bu yana uluslararası kabul görmüş distres sinyali.</li></ul></div></div><div class="card"><div class="card-head"><span class="card-title">Acil Durum İpuçları</span></div><div class="card-body"><ul class="item-list"><li>Uluslararası acil numara: 112 — çoğu ülkede geçerli.</li><li>Kaybolursan: Olduğun yerde kal — kurtarıcılar son bilinen konumu arar.</li><li>Pili koru: Parlaklığı düşür, WiFi ve Bluetooth'u kapat.</li></ul></div></div></div>
-          <footer class="site-footer">
-            <p>Reklam yok · Takip yok · Çevrimdışı çalışır</p>
-            <div class="credit">
-  Developed by <strong>Mustafa SOYLU</strong>
-  &nbsp;&middot;&nbsp;
-  <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X (Twitter)</a>
-</div>
+          </main>
+          <footer class="page-footer">
+            <p>Reklam yok · Takip yok · Veri toplama yok · Çevrimdışı çalışır</p>
+            <p class="footer-credit">Developed by <strong>Mustafa SOYLU</strong>
+              &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
+              &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
+              &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
+            </p>
           </footer>
         </div>
-
-        <div class="lang-content" id="lang-ar">
-          <div class="hero">
-            <div class="hero-tag">بدون إنترنت · صوت · وميض · كلام</div>
-            <h1>إشارة SOS للطوارئ</h1>
-            <p class="subtitle">أرسل إشارات الاستغاثة عندما يكون كل ثانية مهمة.</p>
-            <p class="intro">شفرة مورس الصوتية، وميض الشاشة، تركيب الكلام، والاهتزاز — بدون إنترنت.</p>
-            
-            
+        <div class="lang-content" id="lang-ar" data-dir="rtl">
+          <div class="page-hero" dir="rtl">
+            <div class="hero-eyebrow">Emergency Tool · Offline · العربية</div>
+            <h1 class="hero-title">إشارة SOS للطوارئ</h1>
+            <p class="hero-tagline">شفرة مورس صوتية · وميض الشاشة · تركيب الكلام</p>
           </div>
-          <div class="morse-display"><div class="morse-code" style="color:#dc2626">· · · &nbsp;— — —&nbsp; · · ·</div><div class="morse-desc">S O S</div></div>
-          <div class="section-grid"><div class="card"><div class="card-head"><span class="card-title">كيفية الاستخدام</span></div><div class="card-body"><ul class="item-list"><li>اضغط تفعيل SOS لبث صوت شفرة مورس.</li><li>وميض الشاشة يرسل إشارة SOS مرئية.</li><li>رقم الطوارئ الدولي: 112</li></ul></div></div></div>
-          <footer class="site-footer">
+          <main class="page-main" dir="rtl">
+            
+        <div class="signal-panel">
+          <div class="signal-status" id="status-ar"></div>
+          <div class="signal-buttons">
+            <button class="btn-activate" id="btn-on-ar">تفعيل SOS</button>
+            <button class="btn-stop-sig" id="btn-off-ar">إيقاف</button>
+          </div>
+          <div class="controls-row">
+            <div class="ctrl-item">
+              <label class="ctrl-label">مستوى الصوت</label>
+              <input type="range" id="vol-ar" min="0.1" max="1" step="0.1" value="0.8">
+            </div>
+            <div class="ctrl-item">
+              <label class="ctrl-label">السرعة</label>
+              <input type="range" id="spd-ar" min="0.5" max="2" step="0.1" value="1">
+            </div>
+          </div>
+          <div class="action-buttons">
+            <button class="btn-action" id="btn-speak-ar">بث رسالة صوتية</button>
+            <button class="btn-action" id="btn-flash-ar">وميض الشاشة</button>
+            <button class="btn-action" id="btn-loc-ar">نسخ موقع GPS</button>
+          </div>
+          <div class="msg-wrap">
+            <label class="ctrl-label">نص الرسالة الصوتية:</label>
+            <textarea id="msg-ar" rows="2" spellcheck="false">نجدة! أحتاج مساعدة عاجلة. الرجاء الاتصال بخدمات الطوارئ فوراً. SOS.</textarea>
+          </div>
+        </div>
+        <div class="morse-panel">
+          <div class="morse-label">S &nbsp; O &nbsp; S</div>
+          <div class="morse-dots">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="gap"></span>
+            <span class="dash"></span><span class="dash"></span><span class="dash"></span>
+            <span class="gap"></span>
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+        </div>
+            <div class="info-grid"><section class="info-card"><h3>Emergency Numbers</h3><table class="num-table"><tbody><tr><td class="num-country">الدولي</td><td class="num-val">112</td></tr><tr><td class="num-country">السعودية</td><td class="num-val">911</td></tr><tr><td class="num-country">مصر</td><td class="num-val">123</td></tr><tr><td class="num-country">الإمارات</td><td class="num-val">999</td></tr></tbody></table></section></div>
+          </main>
+          <footer class="page-footer">
             <p>بلا إعلانات · بلا تتبع · يعمل دون إنترنت</p>
-            <div class="credit">
-  Developed by <strong>Mustafa SOYLU</strong>
-  &nbsp;&middot;&nbsp;
-  <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X (Twitter)</a>
-</div>
+            <p class="footer-credit">Developed by <strong>Mustafa SOYLU</strong>
+              &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
+              &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
+              &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
+            </p>
           </footer>
         </div>
-
-        <div class="lang-content" id="lang-es">
-          <div class="hero">
-            <div class="hero-tag">Sin conexión · Audio · Flash · Voz</div>
-            <h1>Señal de Emergencia SOS</h1>
-            <p class="subtitle">Envía señales de socorro cuando cada segundo importa.</p>
-            <p class="intro">Código Morse de audio, flash de pantalla, síntesis de voz y vibración — sin internet.</p>
-            
-            
+        <div class="lang-content" id="lang-es" data-dir="ltr">
+          <div class="page-hero" dir="ltr">
+            <div class="hero-eyebrow">Emergency Tool · Offline · Español</div>
+            <h1 class="hero-title">Señal de Emergencia SOS</h1>
+            <p class="hero-tagline">Código Morse de audio · Flash de pantalla · Síntesis de voz</p>
           </div>
-          <div class="morse-display"><div class="morse-code" style="color:#dc2626">· · · &nbsp;— — —&nbsp; · · ·</div><div class="morse-desc">S O S — Señal internacional de socorro</div></div>
-          <div class="section-grid"><div class="card"><div class="card-head"><span class="card-title">Cómo usar</span></div><div class="card-body"><ul class="item-list"><li>Presiona ACTIVAR SOS para transmitir código Morse de audio.</li><li>El flash de pantalla envía señal SOS visual.</li><li>Número de emergencia: 112</li></ul></div></div></div>
-          <footer class="site-footer">
+          <main class="page-main" dir="ltr">
+            
+        <div class="signal-panel">
+          <div class="signal-status" id="status-es"></div>
+          <div class="signal-buttons">
+            <button class="btn-activate" id="btn-on-es">Activar SOS</button>
+            <button class="btn-stop-sig" id="btn-off-es">Detener</button>
+          </div>
+          <div class="controls-row">
+            <div class="ctrl-item">
+              <label class="ctrl-label">Volumen</label>
+              <input type="range" id="vol-es" min="0.1" max="1" step="0.1" value="0.8">
+            </div>
+            <div class="ctrl-item">
+              <label class="ctrl-label">Velocidad</label>
+              <input type="range" id="spd-es" min="0.5" max="2" step="0.1" value="1">
+            </div>
+          </div>
+          <div class="action-buttons">
+            <button class="btn-action" id="btn-speak-es">Transmitir Mensaje de Voz</button>
+            <button class="btn-action" id="btn-flash-es">Flash de Pantalla</button>
+            <button class="btn-action" id="btn-loc-es">Copiar Ubicación GPS</button>
+          </div>
+          <div class="msg-wrap">
+            <label class="ctrl-label">Texto del mensaje de voz:</label>
+            <textarea id="msg-es" rows="2" spellcheck="false">AYUDA! Necesito asistencia de emergencia. Llame a los servicios de emergencia. SOS.</textarea>
+          </div>
+        </div>
+        <div class="morse-panel">
+          <div class="morse-label">S &nbsp; O &nbsp; S</div>
+          <div class="morse-dots">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="gap"></span>
+            <span class="dash"></span><span class="dash"></span><span class="dash"></span>
+            <span class="gap"></span>
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+        </div>
+            <div class="info-grid"><section class="info-card"><h3>Emergency Numbers</h3><table class="num-table"><tbody><tr><td class="num-country">Internacional</td><td class="num-val">112</td></tr><tr><td class="num-country">España</td><td class="num-val">112</td></tr><tr><td class="num-country">México</td><td class="num-val">911</td></tr><tr><td class="num-country">Argentina</td><td class="num-val">911</td></tr></tbody></table></section></div>
+          </main>
+          <footer class="page-footer">
             <p>Sin anuncios · Sin rastreo · Funciona sin internet</p>
-            <div class="credit">
-  Developed by <strong>Mustafa SOYLU</strong>
-  &nbsp;&middot;&nbsp;
-  <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X (Twitter)</a>
-</div>
+            <p class="footer-credit">Developed by <strong>Mustafa SOYLU</strong>
+              &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
+              &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
+              &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
+            </p>
           </footer>
         </div>
-
-        <div class="lang-content" id="lang-pt">
-          <div class="hero">
-            <div class="hero-tag">Offline · Áudio · Flash · Voz</div>
-            <h1>Sinal de Emergência SOS</h1>
-            <p class="subtitle">Envie sinais de socorro quando cada segundo importa.</p>
-            <p class="intro">Código Morse de áudio, flash de tela, síntese de voz — sem internet.</p>
-            
-            
+        <div class="lang-content" id="lang-pt" data-dir="ltr">
+          <div class="page-hero" dir="ltr">
+            <div class="hero-eyebrow">Emergency Tool · Offline · Português</div>
+            <h1 class="hero-title">Sinal de Emergência SOS</h1>
+            <p class="hero-tagline">Código Morse de áudio · Flash de tela · Síntese de voz</p>
           </div>
-          <div class="morse-display"><div class="morse-code" style="color:#dc2626">· · · &nbsp;— — —&nbsp; · · ·</div><div class="morse-desc">S O S</div></div>
-          <div class="section-grid"><div class="card"><div class="card-head"><span class="card-title">Como usar</span></div><div class="card-body"><ul class="item-list"><li>Pressione ATIVAR SOS para transmitir código Morse de áudio.</li><li>Flash de Tela envia sinal SOS visual.</li><li>Número de emergência: 112</li></ul></div></div></div>
-          <footer class="site-footer">
+          <main class="page-main" dir="ltr">
+            
+        <div class="signal-panel">
+          <div class="signal-status" id="status-pt"></div>
+          <div class="signal-buttons">
+            <button class="btn-activate" id="btn-on-pt">Ativar SOS</button>
+            <button class="btn-stop-sig" id="btn-off-pt">Parar</button>
+          </div>
+          <div class="controls-row">
+            <div class="ctrl-item">
+              <label class="ctrl-label">Volume</label>
+              <input type="range" id="vol-pt" min="0.1" max="1" step="0.1" value="0.8">
+            </div>
+            <div class="ctrl-item">
+              <label class="ctrl-label">Velocidade</label>
+              <input type="range" id="spd-pt" min="0.5" max="2" step="0.1" value="1">
+            </div>
+          </div>
+          <div class="action-buttons">
+            <button class="btn-action" id="btn-speak-pt">Transmitir Mensagem de Voz</button>
+            <button class="btn-action" id="btn-flash-pt">Flash de Tela</button>
+            <button class="btn-action" id="btn-loc-pt">Copiar Localização GPS</button>
+          </div>
+          <div class="msg-wrap">
+            <label class="ctrl-label">Texto da mensagem:</label>
+            <textarea id="msg-pt" rows="2" spellcheck="false">SOCORRO! Preciso de assistência de emergência. Ligue para os serviços de emergência. SOS.</textarea>
+          </div>
+        </div>
+        <div class="morse-panel">
+          <div class="morse-label">S &nbsp; O &nbsp; S</div>
+          <div class="morse-dots">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="gap"></span>
+            <span class="dash"></span><span class="dash"></span><span class="dash"></span>
+            <span class="gap"></span>
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+        </div>
+            <div class="info-grid"><section class="info-card"><h3>Emergency Numbers</h3><table class="num-table"><tbody><tr><td class="num-country">Internacional</td><td class="num-val">112</td></tr><tr><td class="num-country">Brasil</td><td class="num-val">192 / 193 / 190</td></tr><tr><td class="num-country">Portugal</td><td class="num-val">112</td></tr></tbody></table></section></div>
+          </main>
+          <footer class="page-footer">
             <p>Sem anúncios · Sem rastreamento · Funciona offline</p>
-            <div class="credit">
-  Developed by <strong>Mustafa SOYLU</strong>
-  &nbsp;&middot;&nbsp;
-  <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X (Twitter)</a>
-</div>
+            <p class="footer-credit">Developed by <strong>Mustafa SOYLU</strong>
+              &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
+              &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
+              &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
+            </p>
           </footer>
         </div>
-
-        <div class="lang-content" id="lang-ru">
-          <div class="hero">
-            <div class="hero-tag">Офлайн · Звук · Вспышка · Речь</div>
-            <h1>Аварийный сигнал SOS</h1>
-            <p class="subtitle">Отправляйте сигналы бедствия, когда каждая секунда на счету.</p>
-            <p class="intro">Звуковая азбука Морзе, вспышка экрана, синтез речи — без интернета.</p>
-            
-            
+        <div class="lang-content" id="lang-ru" data-dir="ltr">
+          <div class="page-hero" dir="ltr">
+            <div class="hero-eyebrow">Emergency Tool · Offline · Русский</div>
+            <h1 class="hero-title">Аварийный сигнал SOS</h1>
+            <p class="hero-tagline">Звуковая азбука Морзе · Вспышка экрана · Синтез речи</p>
           </div>
-          <div class="morse-display"><div class="morse-code" style="color:#dc2626">· · · &nbsp;— — —&nbsp; · · ·</div><div class="morse-desc">S O S</div></div>
-          <div class="section-grid"><div class="card"><div class="card-head"><span class="card-title">Как использовать</span></div><div class="card-body"><ul class="item-list"><li>Нажмите АКТИВИРОВАТЬ SOS для передачи азбуки Морзе.</li><li>Вспышка экрана отправляет визуальный сигнал.</li><li>Международный номер: 112</li></ul></div></div></div>
-          <footer class="site-footer">
+          <main class="page-main" dir="ltr">
+            
+        <div class="signal-panel">
+          <div class="signal-status" id="status-ru"></div>
+          <div class="signal-buttons">
+            <button class="btn-activate" id="btn-on-ru">Активировать SOS</button>
+            <button class="btn-stop-sig" id="btn-off-ru">Стоп</button>
+          </div>
+          <div class="controls-row">
+            <div class="ctrl-item">
+              <label class="ctrl-label">Громкость</label>
+              <input type="range" id="vol-ru" min="0.1" max="1" step="0.1" value="0.8">
+            </div>
+            <div class="ctrl-item">
+              <label class="ctrl-label">Скорость</label>
+              <input type="range" id="spd-ru" min="0.5" max="2" step="0.1" value="1">
+            </div>
+          </div>
+          <div class="action-buttons">
+            <button class="btn-action" id="btn-speak-ru">Транслировать голосовое сообщение</button>
+            <button class="btn-action" id="btn-flash-ru">Вспышка экрана</button>
+            <button class="btn-action" id="btn-loc-ru">Скопировать GPS</button>
+          </div>
+          <div class="msg-wrap">
+            <label class="ctrl-label">Текст голосового сообщения:</label>
+            <textarea id="msg-ru" rows="2" spellcheck="false">ПОМОГИТЕ! Нужна экстренная помощь. Позвоните в скорую. SOS.</textarea>
+          </div>
+        </div>
+        <div class="morse-panel">
+          <div class="morse-label">S &nbsp; O &nbsp; S</div>
+          <div class="morse-dots">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="gap"></span>
+            <span class="dash"></span><span class="dash"></span><span class="dash"></span>
+            <span class="gap"></span>
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+        </div>
+            <div class="info-grid"><section class="info-card"><h3>Emergency Numbers</h3><table class="num-table"><tbody><tr><td class="num-country">Международный</td><td class="num-val">112</td></tr><tr><td class="num-country">Россия</td><td class="num-val">112</td></tr></tbody></table></section></div>
+          </main>
+          <footer class="page-footer">
             <p>Без рекламы · Без отслеживания · Работает офлайн</p>
-            <div class="credit">
-  Developed by <strong>Mustafa SOYLU</strong>
-  &nbsp;&middot;&nbsp;
-  <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X (Twitter)</a>
-</div>
+            <p class="footer-credit">Developed by <strong>Mustafa SOYLU</strong>
+              &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
+              &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
+              &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
+            </p>
           </footer>
         </div>
-
-        <div class="lang-content" id="lang-zh">
-          <div class="hero">
-            <div class="hero-tag">离线 · 音频 · 闪光 · 语音</div>
-            <h1>SOS紧急求救信号</h1>
-            <p class="subtitle">在每一秒都至关重要的时刻发送求救信号。</p>
-            <p class="intro">音频摩尔斯电码、屏幕闪光、语音合成——无需网络。</p>
-            
-            
+        <div class="lang-content" id="lang-zh" data-dir="ltr">
+          <div class="page-hero" dir="ltr">
+            <div class="hero-eyebrow">Emergency Tool · Offline · 中文</div>
+            <h1 class="hero-title">SOS紧急求救信号</h1>
+            <p class="hero-tagline">音频摩尔斯电码 · 屏幕闪光 · 语音合成</p>
           </div>
-          <div class="morse-display"><div class="morse-code" style="color:#dc2626">· · · &nbsp;— — —&nbsp; · · ·</div><div class="morse-desc">S O S</div></div>
-          <div class="section-grid"><div class="card"><div class="card-head"><span class="card-title">使用方法</span></div><div class="card-body"><ul class="item-list"><li>按激活SOS发送摩尔斯电码音频。</li><li>屏幕闪光发送视觉SOS信号。</li><li>国际紧急号码：112</li></ul></div></div></div>
-          <footer class="site-footer">
+          <main class="page-main" dir="ltr">
+            
+        <div class="signal-panel">
+          <div class="signal-status" id="status-zh"></div>
+          <div class="signal-buttons">
+            <button class="btn-activate" id="btn-on-zh">激活SOS</button>
+            <button class="btn-stop-sig" id="btn-off-zh">停止</button>
+          </div>
+          <div class="controls-row">
+            <div class="ctrl-item">
+              <label class="ctrl-label">音量</label>
+              <input type="range" id="vol-zh" min="0.1" max="1" step="0.1" value="0.8">
+            </div>
+            <div class="ctrl-item">
+              <label class="ctrl-label">速度</label>
+              <input type="range" id="spd-zh" min="0.5" max="2" step="0.1" value="1">
+            </div>
+          </div>
+          <div class="action-buttons">
+            <button class="btn-action" id="btn-speak-zh">播报语音消息</button>
+            <button class="btn-action" id="btn-flash-zh">屏幕闪光</button>
+            <button class="btn-action" id="btn-loc-zh">复制GPS位置</button>
+          </div>
+          <div class="msg-wrap">
+            <label class="ctrl-label">语音消息文本：</label>
+            <textarea id="msg-zh" rows="2" spellcheck="false">救命！需要紧急援助。请立即拨打急救电话。SOS。</textarea>
+          </div>
+        </div>
+        <div class="morse-panel">
+          <div class="morse-label">S &nbsp; O &nbsp; S</div>
+          <div class="morse-dots">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="gap"></span>
+            <span class="dash"></span><span class="dash"></span><span class="dash"></span>
+            <span class="gap"></span>
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+        </div>
+            <div class="info-grid"><section class="info-card"><h3>Emergency Numbers</h3><table class="num-table"><tbody><tr><td class="num-country">国际</td><td class="num-val">112</td></tr><tr><td class="num-country">中国急救</td><td class="num-val">120</td></tr><tr><td class="num-country">消防</td><td class="num-val">119</td></tr><tr><td class="num-country">警察</td><td class="num-val">110</td></tr></tbody></table></section></div>
+          </main>
+          <footer class="page-footer">
             <p>无广告 · 无追踪 · 离线可用</p>
-            <div class="credit">
-  Developed by <strong>Mustafa SOYLU</strong>
-  &nbsp;&middot;&nbsp;
-  <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X (Twitter)</a>
-</div>
+            <p class="footer-credit">Developed by <strong>Mustafa SOYLU</strong>
+              &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
+              &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
+              &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
+            </p>
           </footer>
         </div>
-
-        <div class="lang-content" id="lang-de">
-          <div class="hero">
-            <div class="hero-tag">Offline · Audio · Blitz · Sprache</div>
-            <h1>SOS Notsignal</h1>
-            <p class="subtitle">Notsignale senden, wenn jede Sekunde zählt.</p>
-            <p class="intro">Audio-Morsecode, Bildschirmblitz, Sprachsynthese — ohne Internet.</p>
-            
-            
+        <div class="lang-content" id="lang-de" data-dir="ltr">
+          <div class="page-hero" dir="ltr">
+            <div class="hero-eyebrow">Emergency Tool · Offline · Deutsch</div>
+            <h1 class="hero-title">SOS Notsignal</h1>
+            <p class="hero-tagline">Audio-Morsecode · Bildschirmblitz · Sprachsynthese</p>
           </div>
-          <div class="morse-display"><div class="morse-code" style="color:#dc2626">· · · &nbsp;— — —&nbsp; · · ·</div><div class="morse-desc">S O S</div></div>
-          <div class="section-grid"><div class="card"><div class="card-head"><span class="card-title">Verwendung</span></div><div class="card-body"><ul class="item-list"><li>SOS AKTIVIEREN drücken für Morsecode-Audio.</li><li>Bildschirmblitz sendet visuelles SOS-Signal.</li><li>Internationale Notrufnummer: 112</li></ul></div></div></div>
-          <footer class="site-footer">
+          <main class="page-main" dir="ltr">
+            
+        <div class="signal-panel">
+          <div class="signal-status" id="status-de"></div>
+          <div class="signal-buttons">
+            <button class="btn-activate" id="btn-on-de">SOS Aktivieren</button>
+            <button class="btn-stop-sig" id="btn-off-de">Stopp</button>
+          </div>
+          <div class="controls-row">
+            <div class="ctrl-item">
+              <label class="ctrl-label">Lautstärke</label>
+              <input type="range" id="vol-de" min="0.1" max="1" step="0.1" value="0.8">
+            </div>
+            <div class="ctrl-item">
+              <label class="ctrl-label">Geschwindigkeit</label>
+              <input type="range" id="spd-de" min="0.5" max="2" step="0.1" value="1">
+            </div>
+          </div>
+          <div class="action-buttons">
+            <button class="btn-action" id="btn-speak-de">Sprachnachricht senden</button>
+            <button class="btn-action" id="btn-flash-de">Bildschirmblitz</button>
+            <button class="btn-action" id="btn-loc-de">GPS kopieren</button>
+          </div>
+          <div class="msg-wrap">
+            <label class="ctrl-label">Sprachnachrichtentext:</label>
+            <textarea id="msg-de" rows="2" spellcheck="false">HILFE! Ich brauche Notfallhilfe. Bitte rufen Sie sofort den Notruf. SOS.</textarea>
+          </div>
+        </div>
+        <div class="morse-panel">
+          <div class="morse-label">S &nbsp; O &nbsp; S</div>
+          <div class="morse-dots">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="gap"></span>
+            <span class="dash"></span><span class="dash"></span><span class="dash"></span>
+            <span class="gap"></span>
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+        </div>
+            <div class="info-grid"><section class="info-card"><h3>Emergency Numbers</h3><table class="num-table"><tbody><tr><td class="num-country">International</td><td class="num-val">112</td></tr><tr><td class="num-country">Deutschland</td><td class="num-val">110 / 112</td></tr><tr><td class="num-country">Österreich</td><td class="num-val">112</td></tr><tr><td class="num-country">Schweiz</td><td class="num-val">117 / 118</td></tr></tbody></table></section></div>
+          </main>
+          <footer class="page-footer">
             <p>Keine Werbung · Kein Tracking · Funktioniert offline</p>
-            <div class="credit">
-  Developed by <strong>Mustafa SOYLU</strong>
-  &nbsp;&middot;&nbsp;
-  <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X (Twitter)</a>
-</div>
+            <p class="footer-credit">Developed by <strong>Mustafa SOYLU</strong>
+              &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
+              &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
+              &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
+            </p>
           </footer>
         </div>
-
-        <div class="lang-content" id="lang-fr">
-          <div class="hero">
-            <div class="hero-tag">Hors ligne · Audio · Flash · Voix</div>
-            <h1>Signal d'Urgence SOS</h1>
-            <p class="subtitle">Envoyez des signaux de détresse quand chaque seconde compte.</p>
-            <p class="intro">Code Morse audio, flash d'écran, synthèse vocale — sans internet.</p>
-            
-            
+        <div class="lang-content" id="lang-fr" data-dir="ltr">
+          <div class="page-hero" dir="ltr">
+            <div class="hero-eyebrow">Emergency Tool · Offline · Français</div>
+            <h1 class="hero-title">Signal d'Urgence SOS</h1>
+            <p class="hero-tagline">Code Morse audio · Flash d'écran · Synthèse vocale</p>
           </div>
-          <div class="morse-display"><div class="morse-code" style="color:#dc2626">· · · &nbsp;— — —&nbsp; · · ·</div><div class="morse-desc">S O S</div></div>
-          <div class="section-grid"><div class="card"><div class="card-head"><span class="card-title">Comment utiliser</span></div><div class="card-body"><ul class="item-list"><li>Appuyez sur ACTIVER SOS pour émettre le code Morse.</li><li>Flash Écran envoie un signal SOS visuel.</li><li>Numéro d'urgence international: 112</li></ul></div></div></div>
-          <footer class="site-footer">
+          <main class="page-main" dir="ltr">
+            
+        <div class="signal-panel">
+          <div class="signal-status" id="status-fr"></div>
+          <div class="signal-buttons">
+            <button class="btn-activate" id="btn-on-fr">Activer SOS</button>
+            <button class="btn-stop-sig" id="btn-off-fr">Arrêter</button>
+          </div>
+          <div class="controls-row">
+            <div class="ctrl-item">
+              <label class="ctrl-label">Volume</label>
+              <input type="range" id="vol-fr" min="0.1" max="1" step="0.1" value="0.8">
+            </div>
+            <div class="ctrl-item">
+              <label class="ctrl-label">Vitesse</label>
+              <input type="range" id="spd-fr" min="0.5" max="2" step="0.1" value="1">
+            </div>
+          </div>
+          <div class="action-buttons">
+            <button class="btn-action" id="btn-speak-fr">Diffuser message vocal</button>
+            <button class="btn-action" id="btn-flash-fr">Flash d'écran</button>
+            <button class="btn-action" id="btn-loc-fr">Copier GPS</button>
+          </div>
+          <div class="msg-wrap">
+            <label class="ctrl-label">Texte du message vocal :</label>
+            <textarea id="msg-fr" rows="2" spellcheck="false">AU SECOURS! Besoin d'aide d'urgence. Appelez les secours immédiatement. SOS.</textarea>
+          </div>
+        </div>
+        <div class="morse-panel">
+          <div class="morse-label">S &nbsp; O &nbsp; S</div>
+          <div class="morse-dots">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="gap"></span>
+            <span class="dash"></span><span class="dash"></span><span class="dash"></span>
+            <span class="gap"></span>
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+        </div>
+            <div class="info-grid"><section class="info-card"><h3>Emergency Numbers</h3><table class="num-table"><tbody><tr><td class="num-country">International</td><td class="num-val">112</td></tr><tr><td class="num-country">France</td><td class="num-val">15 / 17 / 18</td></tr><tr><td class="num-country">Belgique</td><td class="num-val">112</td></tr><tr><td class="num-country">Suisse</td><td class="num-val">144 / 117</td></tr></tbody></table></section></div>
+          </main>
+          <footer class="page-footer">
             <p>Sans publicité · Sans tracking · Fonctionne hors ligne</p>
-            <div class="credit">
-  Developed by <strong>Mustafa SOYLU</strong>
-  &nbsp;&middot;&nbsp;
-  <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X (Twitter)</a>
-</div>
+            <p class="footer-credit">Developed by <strong>Mustafa SOYLU</strong>
+              &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
+              &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
+              &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
+            </p>
           </footer>
         </div>
-
-        <div class="lang-content" id="lang-ja">
-          <div class="hero">
-            <div class="hero-tag">オフライン · 音声 · フラッシュ · 音声合成</div>
-            <h1>SOS緊急信号</h1>
-            <p class="subtitle">一秒一秒が大切な時に救難信号を送る。</p>
-            <p class="intro">音声モールス信号、画面フラッシュ、音声合成——インターネット不要。</p>
-            
-            
+        <div class="lang-content" id="lang-ja" data-dir="ltr">
+          <div class="page-hero" dir="ltr">
+            <div class="hero-eyebrow">Emergency Tool · Offline · 日本語</div>
+            <h1 class="hero-title">SOS緊急信号</h1>
+            <p class="hero-tagline">音声モールス信号 · 画面フラッシュ · 音声合成</p>
           </div>
-          <div class="morse-display"><div class="morse-code" style="color:#dc2626">· · · &nbsp;— — —&nbsp; · · ·</div><div class="morse-desc">S O S</div></div>
-          <div class="section-grid"><div class="card"><div class="card-head"><span class="card-title">使い方</span></div><div class="card-body"><ul class="item-list"><li>SOS起動を押してモールス信号音声を送信。</li><li>画面フラッシュで視覚的なSOS信号を送信。</li><li>国際緊急番号：112</li></ul></div></div></div>
-          <footer class="site-footer">
+          <main class="page-main" dir="ltr">
+            
+        <div class="signal-panel">
+          <div class="signal-status" id="status-ja"></div>
+          <div class="signal-buttons">
+            <button class="btn-activate" id="btn-on-ja">SOS起動</button>
+            <button class="btn-stop-sig" id="btn-off-ja">停止</button>
+          </div>
+          <div class="controls-row">
+            <div class="ctrl-item">
+              <label class="ctrl-label">音量</label>
+              <input type="range" id="vol-ja" min="0.1" max="1" step="0.1" value="0.8">
+            </div>
+            <div class="ctrl-item">
+              <label class="ctrl-label">速度</label>
+              <input type="range" id="spd-ja" min="0.5" max="2" step="0.1" value="1">
+            </div>
+          </div>
+          <div class="action-buttons">
+            <button class="btn-action" id="btn-speak-ja">音声メッセージを送信</button>
+            <button class="btn-action" id="btn-flash-ja">画面フラッシュ</button>
+            <button class="btn-action" id="btn-loc-ja">GPS位置をコピー</button>
+          </div>
+          <div class="msg-wrap">
+            <label class="ctrl-label">音声メッセージテキスト：</label>
+            <textarea id="msg-ja" rows="2" spellcheck="false">助けてください！緊急支援が必要です。救急車を呼んでください。SOS。</textarea>
+          </div>
+        </div>
+        <div class="morse-panel">
+          <div class="morse-label">S &nbsp; O &nbsp; S</div>
+          <div class="morse-dots">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="gap"></span>
+            <span class="dash"></span><span class="dash"></span><span class="dash"></span>
+            <span class="gap"></span>
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+        </div>
+            <div class="info-grid"><section class="info-card"><h3>Emergency Numbers</h3><table class="num-table"><tbody><tr><td class="num-country">国際</td><td class="num-val">112</td></tr><tr><td class="num-country">日本（救急・消防）</td><td class="num-val">119</td></tr><tr><td class="num-country">警察</td><td class="num-val">110</td></tr></tbody></table></section></div>
+          </main>
+          <footer class="page-footer">
             <p>広告なし · 追跡なし · オフライン動作</p>
-            <div class="credit">
-  Developed by <strong>Mustafa SOYLU</strong>
-  &nbsp;&middot;&nbsp;
-  <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X (Twitter)</a>
-</div>
+            <p class="footer-credit">Developed by <strong>Mustafa SOYLU</strong>
+              &nbsp;&middot;&nbsp;<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">GitHub</a>
+              &nbsp;&middot;&nbsp;<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">LinkedIn</a>
+              &nbsp;&middot;&nbsp;<a href="https://x.com/mustafasoylu" target="_blank" rel="noopener">X</a>
+            </p>
           </footer>
         </div>
-</main>
-
 <script>
 (function(){
+  // JS maps for status messages
+  var STATUS_ACTIVE  = {"en": "SOS ACTIVE — Transmitting distress signal", "tr": "SOS AKTİF — Distres sinyali yayınlanıyor", "ar": "SOS نشط — إرسال إشارة استغاثة", "es": "SOS ACTIVO — Transmitiendo señal de socorro", "pt": "SOS ATIVO — Transmitindo sinal de socorro", "ru": "SOS АКТИВЕН — Передача сигнала бедствия", "zh": "SOS激活中 — 正在发送求救信号", "de": "SOS AKTIV — Notsignal wird übertragen", "fr": "SOS ACTIF — Transmission du signal de détresse", "ja": "SOS起動中 — 救難信号を送信中"};
+  var STATUS_STOPPED = {"en": "Signal stopped.", "tr": "Sinyal durduruldu.", "ar": "تم إيقاف الإشارة.", "es": "Señal detenida.", "pt": "Sinal parado.", "ru": "Сигнал остановлен.", "zh": "信号已停止。", "de": "Signal gestoppt.", "fr": "Signal arrêté.", "ja": "信号停止。"};
+  var LOC_OK         = {"en": "GPS coordinates copied to clipboard.", "tr": "GPS koordinatları panoya kopyalandı.", "ar": "تم نسخ الإحداثيات.", "es": "Coordenadas GPS copiadas.", "pt": "Coordenadas GPS copiadas.", "ru": "Координаты GPS скопированы.", "zh": "GPS坐标已复制到剪贴板。", "de": "GPS-Koordinaten kopiert.", "fr": "Coordonnées GPS copiées.", "ja": "GPS座標をクリップボードにコピーしました。"};
+  var LOC_FAIL       = {"en": "Location unavailable. Share your address manually.", "tr": "Konum alınamıyor. Adresinizi manuel paylaşın.", "ar": "الموقع غير متاح.", "es": "Ubicación no disponible.", "pt": "Localização indisponível.", "ru": "Местоположение недоступно.", "zh": "位置不可用。", "de": "Standort nicht verfügbar.", "fr": "Position indisponible.", "ja": "位置情報が利用できません。"};
+
+  // Language switcher
+  var KEY = 'sos-signal-lang';
   var btns = document.querySelectorAll('.lang-btn');
   var contents = document.querySelectorAll('.lang-content');
-  var KEY = document.documentElement.dataset.langKey || 'site-lang';
-  var supported = Array.from(btns).map(function(b){return b.dataset.lang});
+  var supported = Array.from(btns).map(function(b){return b.dataset.lang;});
 
   function activate(code){
-    contents.forEach(function(el){el.classList.remove('active')});
-    btns.forEach(function(b){b.classList.remove('active')});
-    var c = document.getElementById('lang-'+code);
-    var b = document.querySelector('.lang-btn[data-lang="'+code+'"]');
+    contents.forEach(function(el){el.classList.remove('active');});
+    btns.forEach(function(b){b.classList.remove('active');});
+    var c = document.getElementById('lang-' + code);
+    var b = document.querySelector('.lang-btn[data-lang="' + code + '"]');
     if(c) c.classList.add('active');
     if(b) b.classList.add('active');
     document.documentElement.lang = code;
+    var dir = c ? (c.dataset.dir || 'ltr') : 'ltr';
+    document.documentElement.dir = dir;
     try{localStorage.setItem(KEY, code);}catch(e){}
   }
 
   var saved = null;
   try{saved = localStorage.getItem(KEY);}catch(e){}
-  var browser = (navigator.language||'en').split('-')[0];
-  var lang = supported.indexOf(saved)>-1 ? saved :
-             (supported.indexOf(browser)>-1 ? browser : 'en');
+  var br = (navigator.language||'en').split('-')[0];
+  var lang = supported.indexOf(saved)>-1 ? saved : (supported.indexOf(br)>-1 ? br : 'en');
   activate(lang);
-
   btns.forEach(function(b){
     b.addEventListener('click', function(){activate(b.dataset.lang);});
+  });
+
+  // SOS Audio
+  var sosRunning = false;
+  var audioCtx = null;
+  var wakeLock = null;
+  var flashTimer = null;
+  var currentLang = lang;
+
+  document.querySelectorAll('.lang-btn').forEach(function(b){
+    b.addEventListener('click', function(){currentLang = b.dataset.lang;});
+  });
+
+  function getCtx(){
+    if(!audioCtx||audioCtx.state==='closed')
+      audioCtx = new(window.AudioContext||window.webkitAudioContext)();
+    return audioCtx;
+  }
+  function beep(freq, dur, vol){
+    return new Promise(function(res){
+      var ctx=getCtx(), osc=ctx.createOscillator(), g=ctx.createGain();
+      osc.connect(g); g.connect(ctx.destination);
+      osc.type='sine'; osc.frequency.value=freq; g.gain.value=vol;
+      osc.start(); osc.stop(ctx.currentTime+dur); osc.onended=res;
+    });
+  }
+  function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
+  async function playSOS(vol, spd){
+    var d=0.1/spd, da=0.3/spd, g=0.07/spd, lg=0.22/spd, wg=0.65/spd;
+    var pat=[[d,d,d],[da,da,da],[d,d,d]];
+    for(var i=0;i<pat.length;i++){
+      for(var j=0;j<pat[i].length;j++){
+        await beep(880, pat[i][j], vol);
+        await sleep(g*1000);
+      }
+      if(i<2) await sleep(lg*1000);
+    }
+    await sleep(wg*1000);
+  }
+  async function sosCycle(langCode){
+    var volEl=document.getElementById('vol-'+langCode);
+    var spdEl=document.getElementById('spd-'+langCode);
+    while(sosRunning){
+      var vol=volEl?parseFloat(volEl.value):0.8;
+      var spd=spdEl?parseFloat(spdEl.value):1;
+      await playSOS(vol, spd);
+      if(navigator.vibrate) navigator.vibrate([100,80,100,80,100,200,300,80,300,80,300,200,100,80,100,80,100]);
+    }
+  }
+  async function startSOS(langCode){
+    if(sosRunning) return;
+    sosRunning = true;
+    var el=document.getElementById('status-'+langCode);
+    if(el) el.textContent = STATUS_ACTIVE[langCode]||'SOS ACTIVE';
+    try{wakeLock=await navigator.wakeLock.request('screen');}catch(e){}
+    sosCycle(langCode);
+  }
+  function stopSOS(langCode){
+    sosRunning=false;
+    if(wakeLock){wakeLock.release().catch(function(){});wakeLock=null;}
+    var el=document.getElementById('status-'+langCode);
+    if(el) el.textContent = STATUS_STOPPED[langCode]||'Stopped.';
+    clearInterval(flashTimer);
+    document.body.style.background='';
+    document.body.style.transition='';
+  }
+  function speakMsg(langCode){
+    if(!window.speechSynthesis) return;
+    var el=document.getElementById('msg-'+langCode);
+    if(!el) return;
+    var u=new SpeechSynthesisUtterance(el.value);
+    var map={'zh':'zh-CN','ar':'ar-SA','ja':'ja-JP','ko':'ko-KR'};
+    u.lang=map[langCode]||langCode;
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(u);
+  }
+  function screenFlash(){
+    var on=true, cnt=0;
+    clearInterval(flashTimer);
+    document.body.style.transition='background .1s';
+    flashTimer=setInterval(function(){
+      document.body.style.background=on?'#ffffff':'#120808';
+      on=!on; cnt++;
+      if(cnt>=30){
+        clearInterval(flashTimer);
+        document.body.style.background='';
+        document.body.style.transition='';
+      }
+    },100);
+  }
+  function copyLocation(langCode){
+    if(!navigator.geolocation){alert(LOC_FAIL[langCode]);return;}
+    navigator.geolocation.getCurrentPosition(
+      function(p){
+        var t=p.coords.latitude.toFixed(6)+', '+p.coords.longitude.toFixed(6);
+        if(navigator.clipboard){
+          navigator.clipboard.writeText(t).then(function(){alert(LOC_OK[langCode]+' ('+t+')');}
+          ).catch(function(){alert(t);});
+        }else{alert(t);}
+      },
+      function(){alert(LOC_FAIL[langCode]);}
+    );
+  }
+
+  // Wire up buttons for every language
+  supported.forEach(function(c){
+    var on=document.getElementById('btn-on-'+c);
+    var off=document.getElementById('btn-off-'+c);
+    var sp=document.getElementById('btn-speak-'+c);
+    var fl=document.getElementById('btn-flash-'+c);
+    var lo=document.getElementById('btn-loc-'+c);
+    if(on)  on.addEventListener('click',  function(){startSOS(c);});
+    if(off) off.addEventListener('click', function(){stopSOS(c);});
+    if(sp)  sp.addEventListener('click',  function(){speakMsg(c);});
+    if(fl)  fl.addEventListener('click',  function(){screenFlash();});
+    if(lo)  lo.addEventListener('click',  function(){copyLocation(c);});
   });
 
   if('serviceWorker' in navigator){
@@ -747,97 +868,5 @@ textarea{
   }
 })();
 </script>
-
-<script>
-var sosActive = false;
-var audioCtx = null;
-var wakeLock = null;
-var flashTimer = null;
-
-function getCtx(){
-  if(!audioCtx||audioCtx.state==='closed') audioCtx=new(window.AudioContext||window.webkitAudioContext)();
-  return audioCtx;
-}
-function beep(freq,dur,vol){
-  return new Promise(function(res){
-    var ctx=getCtx(),osc=ctx.createOscillator(),g=ctx.createGain();
-    osc.connect(g);g.connect(ctx.destination);
-    osc.type='sine';osc.frequency.value=freq;g.gain.value=vol;
-    osc.start();osc.stop(ctx.currentTime+dur);osc.onended=res;
-  });
-}
-function sleep(ms){return new Promise(function(r){setTimeout(r,ms);})}
-async function playSOS(vol,spd){
-  var d=0.1/spd,da=0.3/spd,g=0.08/spd,lg=0.25/spd,wg=0.6/spd;
-  var pat=[[d,d,d],[da,da,da],[d,d,d]];
-  for(var i=0;i<pat.length;i++){
-    for(var j=0;j<pat[i].length;j++){await beep(800,pat[i][j],vol);await sleep(g*1000);}
-    if(i<2)await sleep(lg*1000);
-  }
-  await sleep(wg*1000);
-}
-async function sosCycle(lang){
-  var vol=parseFloat(document.getElementById('vol-'+lang)||{value:0.8}).value||0.8;
-  var spd=parseFloat(document.getElementById('spd-'+lang)||{value:1}).value||1;
-  while(sosActive){
-    await playSOS(vol,spd);
-    if(navigator.vibrate)navigator.vibrate([100,100,100,100,300,100,300,100,300,100,100,100,100]);
-  }
-}
-function setStatus(lang,msg){
-  var el=document.getElementById('sos-status-'+lang);
-  if(el)el.textContent=msg;
-}
-async function startSOS(lang){
-  if(sosActive)return;
-  sosActive=true;
-  setStatus(lang,'SOS ACTIVE — Sending distress signal...');
-  try{wakeLock=await navigator.wakeLock.request('screen');}catch(e){}
-  sosCycle(lang);
-}
-function stopSOS(lang){
-  sosActive=false;
-  if(wakeLock){wakeLock.release().catch(function(){});wakeLock=null;}
-  setStatus(lang,'SOS stopped.');
-  clearInterval(flashTimer);
-  document.body.style.background='';
-}
-function speakMsg(lang){
-  if(!window.speechSynthesis)return;
-  var el=document.getElementById('msg-'+lang);
-  if(!el)return;
-  var u=new SpeechSynthesisUtterance(el.value);
-  u.lang=lang==='zh'?'zh-CN':lang==='ar'?'ar-SA':lang==='ja'?'ja-JP':lang;
-  window.speechSynthesis.cancel();
-  window.speechSynthesis.speak(u);
-}
-function startFlash(){
-  var on=true,cnt=0;
-  clearInterval(flashTimer);
-  flashTimer=setInterval(function(){
-    document.body.style.background=on?'#fff':'#0a0a0a';
-    on=!on;cnt++;
-    if(cnt>=30){clearInterval(flashTimer);document.body.style.background='';}
-  },200);
-}
-function copyLoc(lang,ok,err){
-  if(!navigator.geolocation){alert(err);return;}
-  navigator.geolocation.getCurrentPosition(
-    function(p){
-      var t=p.coords.latitude.toFixed(6)+', '+p.coords.longitude.toFixed(6);
-      navigator.clipboard?navigator.clipboard.writeText(t).then(function(){alert(ok+' '+t);}):alert(t);
-    },
-    function(){alert(err);}
-  );
-}
-// Wire up SOS buttons for each lang
-['en','tr','ar','es','pt','ru','zh','de','fr','ja'].forEach(function(lang){
-  var bs=document.getElementById('btn-start-'+lang);
-  var bt=document.getElementById('btn-stop-'+lang);
-  if(bs)bs.addEventListener('click',function(){startSOS(lang);});
-  if(bt)bt.addEventListener('click',function(){stopSOS(lang);});
-});
-</script>
-
 </body>
 </html>
