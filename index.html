@@ -1,11 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#000">
-<meta name="description" content="Emergency SOS signal — audio morse code, screen flash, speech synthesis, GPS. 10 languages. No ads. Offline PWA.">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SOS Signal">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Emergency SOS signal tool — audio morse code, screen flash, speech synthesis, GPS location. 10 languages. No ads. Offline PWA.">
+<meta name="keywords" content="SOS signal,emergency SOS,morse code,distress signal,offline,PWA,multilingual,humanitarian,GPS,speech synthesis">
+<meta name="author" content="Mustafa SOYLU">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="SOS Emergency Signal">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%23000'/%3E%3Ctext x='256' y='340' font-family='Arial Black' font-size='220' font-weight='900' text-anchor='middle' fill='%23ef4444'%3ESOS%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mustafa-soylu-full-stack-developer.github.io/sos-signal/">
+<meta property="og:title" content="SOS Emergency Signal">
+<meta property="og:description" content="Emergency SOS signal tool — audio morse code, screen flash, speech synthesis, GPS location. 10 languages. No ads. Offline PWA.">
+<link rel="canonical" href="https://mustafa-soylu-full-stack-developer.github.io/sos-signal/">
   <link rel="alternate" hreflang="en" href="https://mustafa-soylu-full-stack-developer.github.io/sos-signal/">
   <link rel="alternate" hreflang="tr" href="https://mustafa-soylu-full-stack-developer.github.io/sos-signal/">
   <link rel="alternate" hreflang="ar" href="https://mustafa-soylu-full-stack-developer.github.io/sos-signal/">
@@ -15,766 +25,868 @@
   <link rel="alternate" hreflang="zh" href="https://mustafa-soylu-full-stack-developer.github.io/sos-signal/">
   <link rel="alternate" hreflang="de" href="https://mustafa-soylu-full-stack-developer.github.io/sos-signal/">
   <link rel="alternate" hreflang="fr" href="https://mustafa-soylu-full-stack-developer.github.io/sos-signal/">
-  <link rel="alternate" hreflang="ja" href="https://mustafa-soylu-full-stack-developer.github.io/sos-signal/"><link rel="alternate" hreflang="x-default" href="https://mustafa-soylu-full-stack-developer.github.io/sos-signal/">
-<link rel="canonical" href="https://mustafa-soylu-full-stack-developer.github.io/sos-signal/"><link rel="manifest" href="./manifest.json">
+  <link rel="alternate" hreflang="ja" href="https://mustafa-soylu-full-stack-developer.github.io/sos-signal/">
+  <link rel="alternate" hreflang="x-default" href="https://mustafa-soylu-full-stack-developer.github.io/sos-signal/">
+<link rel="manifest" href="./manifest.json">
 <title>SOS Emergency Signal</title>
-<style>
-:root{--accent:#ef4444}
-
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "SOS Emergency Signal", "url": "https://mustafa-soylu-full-stack-developer.github.io/sos-signal/", "inLanguage": ["en", "tr", "ar", "es", "pt", "ru", "zh", "de", "fr", "ja"], "author": {"@type": "Person", "name": "Mustafa SOYLU", "url": "https://github.com/mustafa-soylu-full-stack-developer"}, "description": "Emergency SOS signal tool — audio morse code, screen flash, speech synthesis, GPS location. 10 languages. No ads. Offline PWA.", "license": "https://opensource.org/licenses/MIT"}</script>
+<style>:root{--acc:#ef4444}
 :root{
-  --bg:#000;--surface:#0d0d0d;--surface2:#111;
-  --border:#1e1e1e;--border2:#2a2a2a;
-  --text:#e8e8e8;--muted:#888;--muted2:#555;
-  --radius:10px;--max:860px;
+  --bg:#000;--sur:#0d0d0d;--sur2:#111;
+  --brd:#1a1a1a;--brd2:#252525;
+  --txt:#e8e8e8;--mut:#777;--mut2:#444;
+  --radius:10px;--max:880px;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
   color-scheme:dark;
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg);scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-size:16px;line-height:1.75;min-height:100vh}
-a{color:var(--accent,#ffd400)}a:hover{opacity:.8}
-button,select,input{font:inherit}
-button:focus-visible,a:focus-visible{outline:3px solid var(--accent,#ffd400);outline-offset:3px}
-.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;z-index:999;background:#000;padding:1rem;border:2px solid var(--accent,#ffd400);color:var(--text)}
-.topnav{position:sticky;top:0;z-index:100;background:rgba(0,0,0,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:.75rem max(1rem,env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;}
-.site-brand{font-size:1rem;font-weight:800;color:var(--accent,#ffd400);letter-spacing:-.01em}
-.offline-pill{font-size:.7rem;font-weight:700;border:1px solid var(--accent,#ffd400);color:var(--accent,#ffd400);padding:3px 10px;border-radius:20px;white-space:nowrap}
-.lang-bar{background:var(--surface);border-bottom:1px solid var(--border);padding:.6rem max(1rem,env(safe-area-inset-left));overflow-x:auto;scrollbar-width:none}
-.lang-bar::-webkit-scrollbar{display:none}
-.lang-buttons{display:flex;gap:.4rem;min-width:max-content}
-.lang-btn{display:flex;align-items:center;gap:.35rem;background:transparent;border:1px solid var(--border2);color:var(--muted);padding:.35rem .75rem;border-radius:20px;cursor:pointer;font-size:.78rem;font-weight:500;white-space:nowrap;transition:all .15s;flex-shrink:0}
-.lang-btn:hover{border-color:var(--accent,#ffd400);color:var(--text)}
-.lang-btn.active{background:var(--accent,#ffd400);border-color:var(--accent,#ffd400);color:#000;font-weight:700}
-.flag{font-size:1rem;line-height:1}.lname{font-size:.78rem}
-.main-wrap{max-width:var(--max);margin:0 auto;padding:0 1rem 4rem}
-.lang-section{display:none}
-.lang-section.visible{display:block}
-.page-hero{padding:2.5rem 0 2rem;border-bottom:1px solid var(--border);margin-bottom:2rem}
-.hero-title{font-size:clamp(1.75rem,5vw,2.75rem);font-weight:800;line-height:1.15;color:var(--accent,#ffd400);margin-bottom:.6rem;letter-spacing:-.02em}
-.hero-tagline{font-size:1.05rem;font-weight:600;color:var(--text);margin-bottom:1rem}
-.manifesto-badges{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
-.mbadge{font-size:.78rem;font-weight:600;background:var(--surface2);border:1px solid var(--border2);padding:.3rem .75rem;border-radius:20px;color:var(--muted)}
-.hero-about{font-size:.93rem;color:var(--muted);max-width:60ch;line-height:1.8}
-.section-h{font-size:1.2rem;font-weight:800;color:var(--text);margin-bottom:1rem;letter-spacing:-.01em}
-.cards-section{margin-bottom:2.5rem}
-.cards-grid{display:flex;flex-direction:column;gap:.6rem}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
-.card-head{display:flex;align-items:center;justify-content:space-between;padding:.85rem 1.1rem;cursor:pointer;list-style:none;font-size:.95rem;font-weight:700;color:var(--text);transition:background .15s;gap:.5rem}
-.card-head:hover{background:var(--surface2)}
-.card-title{flex:1}.chevron{color:var(--muted);font-size:.8rem;transition:transform .2s;flex-shrink:0}
-details[open] .chevron{transform:rotate(180deg)}
-.card-body{padding:.75rem 1.1rem 1rem;font-size:.88rem;color:var(--muted);line-height:1.75;border-top:1px solid var(--border)}
-.card-head::-webkit-details-marker{display:none}.card-head::marker{display:none}
-.install-section{margin-bottom:2.5rem;padding:1.5rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)}
-.install-note{font-size:.85rem;color:#22c55e;margin-bottom:1.25rem;font-weight:600}
-.install-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
-.install-card{background:var(--surface2);border:1px solid var(--border2);border-radius:var(--radius);padding:1.1rem}
-.picon{width:48px;height:48px;margin-bottom:.75rem}
-.picon svg{width:100%;height:100%}
-.install-card h3{font-size:.95rem;font-weight:700;color:var(--text);margin-bottom:.6rem}
-.install-card ol{padding-left:1.2rem;display:flex;flex-direction:column;gap:.35rem}
-.install-card li{font-size:.82rem;color:var(--muted);line-height:1.6}
-.disclaimer-section{margin-bottom:2rem}
-.disclaimer{font-size:.82rem;color:var(--muted);border-left:3px solid #ef4444;padding:.75rem 1rem;background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;line-height:1.65}
-.site-footer{border-top:1px solid var(--border);padding:1.5rem 1rem 2rem;max-width:var(--max);margin:0 auto;color:var(--muted);font-size:.82rem}
-.footer-dev{margin-bottom:.4rem}.footer-dev strong{color:var(--text)}.footer-dev a{color:var(--muted)}
-.footer-links{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
-.footer-link{display:inline-flex;align-items:center;gap:.3rem;padding:.3rem .7rem;border-radius:999px;border:1px solid;font-size:.75rem;font-weight:600;text-decoration:none;transition:all .15s}
-.fl-gh{border-color:var(--border2);color:var(--muted)}.fl-gh:hover{border-color:#aaa;color:var(--text)}
-.fl-li{border-color:#0077B5;color:#0077B5}.fl-li:hover{background:#0077B510}
-.fl-x{border-color:var(--border2);color:var(--muted)}.fl-x:hover{border-color:#aaa;color:var(--text)}
-.fl-star{border-color:#f0b429;color:#f0b429}.fl-star:hover{background:#f0b42910}
-.fl-sug{border-color:#3b82f6;color:#3b82f6}.fl-sug:hover{background:#3b82f610}
-.privacy-note{margin-top:.6rem;font-size:.75rem;color:var(--muted2)}
-@media(min-width:600px){.cards-grid{display:grid;grid-template-columns:repeat(2,1fr)}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+body{background:var(--bg);color:var(--txt);font-size:16px;line-height:1.75;min-height:100vh}
+a{color:var(--acc,#ffd400);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--acc,#ffd400);outline-offset:3px}
 
-.sos-panel{background:var(--surface);border:2px solid var(--accent);border-radius:var(--radius);padding:1.5rem;margin-bottom:1.5rem;text-align:center}
-.sos-start{background:var(--accent);color:#fff;border:none;padding:1rem 2.5rem;font-size:1.1rem;font-weight:800;border-radius:.6rem;cursor:pointer;margin:.5rem;min-width:160px;letter-spacing:.03em;transition:all .15s}
-.sos-start:hover,.sos-start.active{background:#b91c1c;transform:scale(1.03)}
-.sos-stop{background:transparent;border:1px solid var(--border2);color:var(--muted);padding:1rem 1.5rem;font-size:.9rem;border-radius:.6rem;cursor:pointer;margin:.5rem}
-.tool-row{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:.75rem}
-.tool-btn{background:var(--surface2);border:1px solid var(--border2);color:var(--muted);padding:.6rem 1rem;border-radius:.5rem;cursor:pointer;font-size:.82rem;font-weight:600;transition:all .15s}
-.tool-btn:hover{border-color:var(--accent);color:var(--text)}
-.morse-visual{font-size:1.4rem;letter-spacing:4px;color:var(--accent);text-align:center;margin:1rem 0;font-weight:700}
+/* NAV */
+.nav{position:sticky;top:0;z-index:100;background:rgba(0,0,0,.93);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--brd);padding:.7rem max(1rem,env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.nav-brand{font-size:.95rem;font-weight:800;color:var(--acc,#ffd400)}
+.nav-pill{font-size:.7rem;font-weight:700;border:1px solid var(--acc,#ffd400);color:var(--acc,#ffd400);padding:3px 10px;border-radius:20px}
+
+/* LANG BAR */
+.lbar{background:var(--sur);border-bottom:1px solid var(--brd);padding:.55rem max(1rem,env(safe-area-inset-left));overflow-x:auto;scrollbar-width:none}
+.lbar::-webkit-scrollbar{display:none}
+.lbar-inner{display:flex;gap:.35rem;min-width:max-content}
+.lb{display:inline-flex;align-items:center;gap:.3rem;background:transparent;border:1px solid var(--brd2);color:var(--mut);padding:.3rem .7rem;border-radius:20px;cursor:pointer;font-size:.77rem;font-weight:500;white-space:nowrap;transition:all .15s}
+.lb:hover{border-color:var(--acc,#ffd400);color:var(--txt)}
+.lb.on{background:var(--acc,#ffd400);border-color:var(--acc,#ffd400);color:#000;font-weight:700}
+
+/* LANG SECTIONS */
+.ls{display:none}
+.ls.show{display:block}
+
+/* WRAP */
+.wrap{max-width:var(--max);margin:0 auto;padding:0 1rem 5rem}
+
+/* HERO */
+.hero{padding:2.5rem 0 2rem;border-bottom:1px solid var(--brd);margin-bottom:2rem}
+.hero-title{font-size:clamp(1.8rem,5vw,2.8rem);font-weight:800;line-height:1.15;color:var(--acc,#ffd400);margin-bottom:.5rem;letter-spacing:-.02em}
+.hero-sub{font-size:1rem;font-weight:600;color:var(--txt);margin-bottom:.85rem}
+.badges{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.85rem}
+.badge{font-size:.75rem;font-weight:600;background:var(--sur2);border:1px solid var(--brd2);padding:.28rem .7rem;border-radius:20px;color:var(--mut)}
+.hero-about{font-size:.92rem;color:var(--mut);max-width:62ch;line-height:1.8}
+
+/* SECTIONS */
+.sec-title{font-size:1.15rem;font-weight:800;color:var(--txt);margin:2rem 0 .75rem}
+
+/* ACCORDION CARDS */
+.cards{display:flex;flex-direction:column;gap:.5rem;margin-bottom:2rem}
+details.card{background:var(--sur);border:1px solid var(--brd);border-radius:var(--radius);overflow:hidden}
+details.card summary{display:flex;align-items:center;justify-content:space-between;padding:.85rem 1.1rem;cursor:pointer;font-size:.93rem;font-weight:700;color:var(--txt);list-style:none;gap:.5rem;transition:background .15s;user-select:none}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary::marker{display:none}
+details.card summary:hover{background:var(--sur2)}
+details.card summary .arrow{color:var(--mut);font-size:.8rem;transition:transform .2s;flex-shrink:0}
+details.card[open] summary .arrow{transform:rotate(180deg)}
+details.card[open] summary{background:var(--sur2)}
+.card-body{padding:.75rem 1.1rem 1rem;font-size:.88rem;color:var(--mut);line-height:1.75;border-top:1px solid var(--brd)}
+.card-body strong{color:var(--txt)}
+.card-body br{display:block;margin:.3rem 0}
+
+/* INSTALL BLOCK */
+.install-block{background:var(--sur);border:1px solid var(--brd);border-radius:var(--radius);padding:1.5rem;margin-bottom:2rem}
+.install-h{font-size:1.1rem;font-weight:800;color:var(--txt);margin-bottom:.4rem}
+.install-note{font-size:.85rem;font-weight:600;color:#22c55e;margin-bottom:1.25rem}
+.install-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem}
+.install-card{background:var(--sur2);border:1px solid var(--brd2);border-radius:var(--radius);padding:1rem}
+.picon{margin-bottom:.6rem}
+.install-card strong{display:block;font-size:.9rem;color:var(--txt);margin-bottom:.5rem}
+.install-card ol{padding-left:1.15rem;display:flex;flex-direction:column;gap:.3rem}
+.install-card li{font-size:.8rem;color:var(--mut);line-height:1.6}
+
+/* DISCLAIMER */
+.disclaimer{font-size:.82rem;color:var(--mut);border-left:3px solid #ef4444;padding:.7rem 1rem;background:var(--sur);border-radius:0 var(--radius) var(--radius) 0;line-height:1.65;margin-bottom:1.5rem}
+
+/* FOOTER */
+.foot{border-top:1px solid var(--brd);margin-top:1rem}
+.foot-wrap{max-width:var(--max);margin:0 auto;padding:1.5rem 1rem 2rem}
+.foot-dev{font-size:.82rem;margin-bottom:.4rem}.foot-dev strong{color:var(--txt)}
+.foot-links{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
+.fl{display:inline-flex;align-items:center;gap:.3rem;padding:.28rem .65rem;border-radius:999px;border:1px solid;font-size:.73rem;font-weight:600;text-decoration:none;transition:all .15s}
+.fl-gh{border-color:var(--brd2);color:var(--mut)}.fl-gh:hover{border-color:#aaa;color:var(--txt);text-decoration:none}
+.fl-li{border-color:#0077B5;color:#0077B5}.fl-li:hover{background:#0077B510;text-decoration:none}
+.fl-x{border-color:var(--brd2);color:var(--mut)}.fl-x:hover{border-color:#aaa;color:var(--txt);text-decoration:none}
+.fl-star{border-color:#f0b429;color:#f0b429}.fl-star:hover{background:#f0b42910;text-decoration:none}
+.fl-sug{border-color:#3b82f6;color:#3b82f6}.fl-sug:hover{background:#3b82f610;text-decoration:none}
+.foot-note{margin-top:.6rem;font-size:.73rem;color:var(--mut2)}
+.foot-note a{color:var(--mut)}
+
+@media(min-width:580px){.cards{display:grid;grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<nav class="topnav"><span class="site-brand" id="nav-title">SOS Signal</span><span class="offline-pill">✓ Works Offline</span></nav>
-<div class="lang-bar"><div class="lang-buttons"><button class="lang-btn" data-lang="en" type="button"><span class="flag">🇬🇧</span><span class="lname">English</span></button><button class="lang-btn" data-lang="tr" type="button"><span class="flag">🇹🇷</span><span class="lname">Türkçe</span></button><button class="lang-btn" data-lang="ar" type="button"><span class="flag">🇸🇦</span><span class="lname">العربية</span></button><button class="lang-btn" data-lang="es" type="button"><span class="flag">🇪🇸</span><span class="lname">Español</span></button><button class="lang-btn" data-lang="pt" type="button"><span class="flag">🇧🇷</span><span class="lname">Português</span></button><button class="lang-btn" data-lang="ru" type="button"><span class="flag">🇷🇺</span><span class="lname">Русский</span></button><button class="lang-btn" data-lang="zh" type="button"><span class="flag">🇨🇳</span><span class="lname">中文</span></button><button class="lang-btn" data-lang="de" type="button"><span class="flag">🇩🇪</span><span class="lname">Deutsch</span></button><button class="lang-btn" data-lang="fr" type="button"><span class="flag">🇫🇷</span><span class="lname">Français</span></button><button class="lang-btn" data-lang="ja" type="button"><span class="flag">🇯🇵</span><span class="lname">日本語</span></button></div></div>
-<main id="main" class="main-wrap">
-  
-  <section class="lang-section" id="lang-en" lang="en" dir="ltr">
-    <header class="page-hero">
-      <h1 class="hero-title">SOS Emergency Signal</h1>
-      <p class="hero-tagline">Audio morse code · Screen flash · Speech · GPS · Vibration</p>
-      <div class="manifesto-badges"><span class="mbadge">100% Free</span><span class="mbadge">No Ads</span><span class="mbadge">No Data</span><span class="mbadge">Works Offline</span></div>
-      <p class="hero-about">Emergency SOS distress tool that works without internet. Sends audio morse code (···---···), flashes screen, synthesizes speech, copies GPS location, and vibrates. Add to home screen for instant access in emergencies.</p>
-    </header>
-    <div class="sos-panel">
-      <div class="morse-visual">· · · &nbsp; — — — &nbsp; · · ·</div>
-      <div>
-        <button class="sos-start" aria-pressed="false">▶ ACTIVATE SOS</button>
-        <button class="sos-stop">■ STOP</button>
-      </div>
-      <div class="tool-row">
-        <button class="tool-btn flash-btn">💡 Screen Flash</button>
-        <button class="tool-btn gps-btn">📍 Copy GPS</button>
-      </div>
-    </div>
-    <section class="cards-section">
-      <h2 class="section-h">How It Works</h2>
-      <div class="cards-grid"><details class="card"><summary class="card-head"><span class="card-title">ACTIVATE SOS Button</span><span class="chevron">▾</span></summary><div class="card-body">Starts continuous audio morse code (···---···) through the device speaker. The SOS pattern repeats automatically. Screen stays on via Wake Lock API. Vibration pattern activates on supported devices.</div></details><details class="card"><summary class="card-head"><span class="card-title">Screen Flash</span><span class="chevron">▾</span></summary><div class="card-body">Triggers alternating white/black screen flashes in SOS pattern. Visible at distance and in darkness. Useful when sound is not effective.</div></details><details class="card"><summary class="card-head"><span class="card-title">Broadcast Voice Message</span><span class="chevron">▾</span></summary><div class="card-body">Uses device's built-in speech synthesis to speak your help message aloud. Edit the message before broadcasting. Works in device language.</div></details><details class="card"><summary class="card-head"><span class="card-title">Copy GPS Location</span><span class="chevron">▾</span></summary><div class="card-body">Requests device GPS coordinates and copies them to clipboard. Paste into any app to share your exact position with rescuers.</div></details><details class="card"><summary class="card-head"><span class="card-title">SOS in Morse Code</span><span class="chevron">▾</span></summary><div class="card-body">Pattern: · · ·  — — —  · · · (3 dots · 3 dashes · 3 dots). International distress signal since 1906. Three of anything = universally recognized distress.</div></details><details class="card"><summary class="card-head"><span class="card-title">Emergency Rules</span><span class="chevron">▾</span></summary><div class="card-body">112 works in most countries. If lost: stay where you are. Rescuers search the last known location. Conserve battery: lower brightness, disable WiFi/Bluetooth. Text when voice fails.</div></details><details class="card"><summary class="card-head"><span class="card-title">Emergency Numbers</span><span class="chevron">▾</span></summary><div class="card-body">International: 112 | USA/Canada: 911 | UK: 999 | Turkey: 112 | Germany: 112 | France: 15/17/18 | Japan: 119/110 | China: 120/119/110 | Australia: 000</div></details></div>
-    </section>
-    
-    <section class="install-section">
-      <h2 class="section-h">Install for Emergency Access</h2>
-      <p class="install-note">✓ Installed app opens in one tap — even without internet.</p>
-      <div class="install-grid">
-        <div class="install-card">
-          <div class="picon android-icon">
-            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#3DDC84"/>
-            <path d="M6.5 15.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="white"/>
-            <path d="M5 12.5h14M7 7l2.5 4h5L17 7" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="8" cy="6.5" r="1" fill="white"/><circle cx="16" cy="6.5" r="1" fill="white"/></svg>
-          </div>
-          <h3>Android</h3>
-          <ol><li>Open in Chrome</li><li>Tap ⋮ → Add to Home Screen</li><li>Tap Add</li></ol>
-        </div>
-        <div class="install-card">
-          <div class="picon ios-icon">
-            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#000"/>
-            <path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="white"/>
-            <path d="M4 20c0-3.31 3.58-6 8-6s8 2.69 8 6" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </div>
-          <h3>iPhone / iPad</h3>
-          <ol><li>Open in Safari</li><li>Tap Share ↑</li><li>Add to Home Screen</li></ol>
-        </div>
-        <div class="install-card">
-          <div class="picon pc-icon">
-            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#0078D4"/>
-            <rect x="4" y="5" width="16" height="11" rx="1" stroke="white" stroke-width="1.5"/>
-            <path d="M8 19h8M12 16v3" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </div>
-          <h3>Windows / Mac</h3>
-          <ol><li>Open in Chrome/Edge</li><li>Click ⊕ in address bar</li><li>Click Install</li></ol>
-        </div>
-      </div>
-    </section>
-    <section class="disclaimer-section"><p class="disclaimer">⚠ This supplements — does not replace — calling local emergency services. Always call 112 or your local emergency number when possible.</p></section>
-  </section>
-  <section class="lang-section" id="lang-tr" lang="tr" dir="ltr">
-    <header class="page-hero">
-      <h1 class="hero-title">SOS Acil Sinyal</h1>
-      <p class="hero-tagline">Ses mors kodu · Ekran flaşı · Konuşma · GPS · Titreşim</p>
-      <div class="manifesto-badges"><span class="mbadge">Tamamen Ücretsiz</span><span class="mbadge">Reklam Yok</span><span class="mbadge">Veri Toplanmaz</span><span class="mbadge">Çevrimdışı</span></div>
-      <p class="hero-about">İnternetsiz çalışan acil SOS distres aracı. Ses mors kodu (···---···), ekran flaşı, konuşma sentezi, GPS konumu kopyalama ve titreşim. Acil anlık erişim için ana ekranınıza ekleyin.</p>
-    </header>
-    <div class="sos-panel">
-      <div class="morse-visual">· · · &nbsp; — — — &nbsp; · · ·</div>
-      <div>
-        <button class="sos-start" aria-pressed="false">▶ ACTIVATE SOS</button>
-        <button class="sos-stop">■ STOP</button>
-      </div>
-      <div class="tool-row">
-        <button class="tool-btn flash-btn">💡 Screen Flash</button>
-        <button class="tool-btn gps-btn">📍 Copy GPS</button>
-      </div>
-    </div>
-    <section class="cards-section">
-      <h2 class="section-h">Nasıl Çalışır</h2>
-      <div class="cards-grid"><details class="card"><summary class="card-head"><span class="card-title">SOS AKTİF ET Butonu</span><span class="chevron">▾</span></summary><div class="card-body">Cihaz hoparlöründen sürekli ses mors kodu (···---···) başlatır. SOS deseni otomatik tekrarlar. Ekran Wake Lock API ile açık kalır. Desteklenen cihazlarda titreşim aktive olur.</div></details><details class="card"><summary class="card-head"><span class="card-title">Ekran Flaşı</span><span class="chevron">▾</span></summary><div class="card-body">SOS deseninde beyaz/siyah dönüşümlü ekran flaşları. Uzaktan ve karanlıkta görünür. Ses etkili olmadığında kullanışlı.</div></details><details class="card"><summary class="card-head"><span class="card-title">Sesli Mesaj Yayınla</span><span class="chevron">▾</span></summary><div class="card-body">Cihazın yerleşik konuşma sentezi ile yardım mesajını sesli okur. Yayınlamadan önce mesajı düzenleyebilirsiniz.</div></details><details class="card"><summary class="card-head"><span class="card-title">GPS Konumunu Kopyala</span><span class="chevron">▾</span></summary><div class="card-body">Cihaz GPS koordinatlarını ister ve panoya kopyalar. Herhangi bir uygulamaya yapıştırarak konumunuzu paylaşın.</div></details><details class="card"><summary class="card-head"><span class="card-title">Mors Kodunda SOS</span><span class="chevron">▾</span></summary><div class="card-body">Desen: · · ·  — — —  · · · (3 nokta · 3 çizgi · 3 nokta). 1906'dan bu yana uluslararası distres sinyali. Her şeyin üçü = tehlike sinyali.</div></details><details class="card"><summary class="card-head"><span class="card-title">Acil Kurallar</span><span class="chevron">▾</span></summary><div class="card-body">112 çoğu ülkede çalışır. Kaybolursan: Olduğun yerde kal. Pili koru: parlaklığı düşür, WiFi/Bluetooth kapat. Sesli aramalar tutmadığında SMS gönder.</div></details><details class="card"><summary class="card-head"><span class="card-title">Acil Numaralar</span><span class="chevron">▾</span></summary><div class="card-body">Türkiye: 112 | Uluslararası: 112 | ABD: 911 | UK: 999 | Almanya: 112 | Japonya: 119/110</div></details></div>
-    </section>
-    
-    <section class="install-section">
-      <h2 class="section-h">Acil Erişim için Kurun</h2>
-      <p class="install-note">✓ Kurulu uygulama tek dokunuşla açılır — internetsiz bile.</p>
-      <div class="install-grid">
-        <div class="install-card">
-          <div class="picon android-icon">
-            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#3DDC84"/>
-            <path d="M6.5 15.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="white"/>
-            <path d="M5 12.5h14M7 7l2.5 4h5L17 7" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="8" cy="6.5" r="1" fill="white"/><circle cx="16" cy="6.5" r="1" fill="white"/></svg>
-          </div>
-          <h3>Android</h3>
-          <ol><li>Chrome'da açın</li><li>⋮ → Ana Ekrana Ekle</li><li>Ekle'ye dokunun</li></ol>
-        </div>
-        <div class="install-card">
-          <div class="picon ios-icon">
-            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#000"/>
-            <path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="white"/>
-            <path d="M4 20c0-3.31 3.58-6 8-6s8 2.69 8 6" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </div>
-          <h3>iPhone / iPad</h3>
-          <ol><li>Safari'de açın</li><li>Paylaş ↑</li><li>Ana Ekrana Ekle</li></ol>
-        </div>
-        <div class="install-card">
-          <div class="picon pc-icon">
-            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#0078D4"/>
-            <rect x="4" y="5" width="16" height="11" rx="1" stroke="white" stroke-width="1.5"/>
-            <path d="M8 19h8M12 16v3" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </div>
-          <h3>Windows / Mac</h3>
-          <ol><li>Chrome/Edge'de açın</li><li>⊕ ikonuna tıklayın</li><li>Yükle'ye tıklayın</li></ol>
-        </div>
-      </div>
-    </section>
-    <section class="disclaimer-section"><p class="disclaimer">⚠ Bu araç yerel acil servisleri aramayı destekler, yerine geçmez. Mümkün olduğunda 112'yi arayın.</p></section>
-  </section>
-  <section class="lang-section" id="lang-ar" lang="ar" dir="rtl">
-    <header class="page-hero">
-      <h1 class="hero-title">إشارة SOS للطوارئ</h1>
-      <p class="hero-tagline">Audio SOS · Flash · Speech · GPS</p>
-      <div class="manifesto-badges"><span class="mbadge">100% Free</span><span class="mbadge">No Ads</span><span class="mbadge">No Data</span><span class="mbadge">Works Offline</span></div>
-      <p class="hero-about">أداة طوارئ تعمل دون إنترنت. شفرة مورس صوتية، وميض الشاشة، تركيب الكلام، وإحداثيات GPS.</p>
-    </header>
-    <div class="sos-panel">
-      <div class="morse-visual">· · · &nbsp; — — — &nbsp; · · ·</div>
-      <div>
-        <button class="sos-start" aria-pressed="false">▶ ACTIVATE SOS</button>
-        <button class="sos-stop">■ STOP</button>
-      </div>
-      <div class="tool-row">
-        <button class="tool-btn flash-btn">💡 Screen Flash</button>
-        <button class="tool-btn gps-btn">📍 Copy GPS</button>
-      </div>
-    </div>
-    <section class="cards-section">
-      <h2 class="section-h">How It Works</h2>
-      <div class="cards-grid"><details class="card"><summary class="card-head"><span class="card-title">ACTIVATE SOS</span><span class="chevron">▾</span></summary><div class="card-body">Starts continuous audio morse code (···---···). Screen stays on. Vibration activated.</div></details><details class="card"><summary class="card-head"><span class="card-title">Screen Flash</span><span class="chevron">▾</span></summary><div class="card-body">Alternating white/black flashes in SOS pattern. Visible at distance.</div></details><details class="card"><summary class="card-head"><span class="card-title">Voice Message</span><span class="chevron">▾</span></summary><div class="card-body">Speech synthesis broadcasts your help message aloud.</div></details><details class="card"><summary class="card-head"><span class="card-title">GPS Location</span><span class="chevron">▾</span></summary><div class="card-body">Copies your coordinates to clipboard for sharing.</div></details><details class="card"><summary class="card-head"><span class="card-title">SOS Morse Code</span><span class="chevron">▾</span></summary><div class="card-body">· · ·  — — —  · · · (3 dots · 3 dashes · 3 dots). International distress signal.</div></details><details class="card"><summary class="card-head"><span class="card-title">Emergency Numbers</span><span class="chevron">▾</span></summary><div class="card-body">International: 112 | USA: 911 | UK: 999</div></details></div>
-    </section>
-    
-    <section class="install-section">
-      <h2 class="section-h">Install for Emergency Access</h2>
-      <p class="install-note">✓ Works offline after install.</p>
-      <div class="install-grid">
-        <div class="install-card">
-          <div class="picon android-icon">
-            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#3DDC84"/>
-            <path d="M6.5 15.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="white"/>
-            <path d="M5 12.5h14M7 7l2.5 4h5L17 7" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="8" cy="6.5" r="1" fill="white"/><circle cx="16" cy="6.5" r="1" fill="white"/></svg>
-          </div>
-          <h3>Android</h3>
-          <ol><li>Open in Chrome</li><li>⋮ → Add to Home Screen</li><li>Add</li></ol>
-        </div>
-        <div class="install-card">
-          <div class="picon ios-icon">
-            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#000"/>
-            <path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="white"/>
-            <path d="M4 20c0-3.31 3.58-6 8-6s8 2.69 8 6" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </div>
-          <h3>iPhone / iPad</h3>
-          <ol><li>Open in Safari</li><li>Share ↑</li><li>Add to Home Screen</li></ol>
-        </div>
-        <div class="install-card">
-          <div class="picon pc-icon">
-            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#0078D4"/>
-            <rect x="4" y="5" width="16" height="11" rx="1" stroke="white" stroke-width="1.5"/>
-            <path d="M8 19h8M12 16v3" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </div>
-          <h3>Windows / Mac</h3>
-          <ol><li>Open Chrome/Edge</li><li>Install ⊕</li><li>Install</li></ol>
-        </div>
-      </div>
-    </section>
-    <section class="disclaimer-section"><p class="disclaimer">⚠ Supplements — does not replace — emergency services.</p></section>
-  </section>
-  <section class="lang-section" id="lang-es" lang="es" dir="ltr">
-    <header class="page-hero">
-      <h1 class="hero-title">Señal de Emergencia SOS</h1>
-      <p class="hero-tagline">Audio SOS · Flash · Speech · GPS</p>
-      <div class="manifesto-badges"><span class="mbadge">100% Free</span><span class="mbadge">No Ads</span><span class="mbadge">No Data</span><span class="mbadge">Works Offline</span></div>
-      <p class="hero-about">Herramienta SOS de emergencia sin internet. Código Morse, flash de pantalla, síntesis de voz, GPS.</p>
-    </header>
-    <div class="sos-panel">
-      <div class="morse-visual">· · · &nbsp; — — — &nbsp; · · ·</div>
-      <div>
-        <button class="sos-start" aria-pressed="false">▶ ACTIVATE SOS</button>
-        <button class="sos-stop">■ STOP</button>
-      </div>
-      <div class="tool-row">
-        <button class="tool-btn flash-btn">💡 Screen Flash</button>
-        <button class="tool-btn gps-btn">📍 Copy GPS</button>
-      </div>
-    </div>
-    <section class="cards-section">
-      <h2 class="section-h">How It Works</h2>
-      <div class="cards-grid"><details class="card"><summary class="card-head"><span class="card-title">ACTIVATE SOS</span><span class="chevron">▾</span></summary><div class="card-body">Starts continuous audio morse code (···---···). Screen stays on. Vibration activated.</div></details><details class="card"><summary class="card-head"><span class="card-title">Screen Flash</span><span class="chevron">▾</span></summary><div class="card-body">Alternating white/black flashes in SOS pattern. Visible at distance.</div></details><details class="card"><summary class="card-head"><span class="card-title">Voice Message</span><span class="chevron">▾</span></summary><div class="card-body">Speech synthesis broadcasts your help message aloud.</div></details><details class="card"><summary class="card-head"><span class="card-title">GPS Location</span><span class="chevron">▾</span></summary><div class="card-body">Copies your coordinates to clipboard for sharing.</div></details><details class="card"><summary class="card-head"><span class="card-title">SOS Morse Code</span><span class="chevron">▾</span></summary><div class="card-body">· · ·  — — —  · · · (3 dots · 3 dashes · 3 dots). International distress signal.</div></details><details class="card"><summary class="card-head"><span class="card-title">Emergency Numbers</span><span class="chevron">▾</span></summary><div class="card-body">International: 112 | USA: 911 | UK: 999</div></details></div>
-    </section>
-    
-    <section class="install-section">
-      <h2 class="section-h">Install for Emergency Access</h2>
-      <p class="install-note">✓ Works offline after install.</p>
-      <div class="install-grid">
-        <div class="install-card">
-          <div class="picon android-icon">
-            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#3DDC84"/>
-            <path d="M6.5 15.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="white"/>
-            <path d="M5 12.5h14M7 7l2.5 4h5L17 7" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="8" cy="6.5" r="1" fill="white"/><circle cx="16" cy="6.5" r="1" fill="white"/></svg>
-          </div>
-          <h3>Android</h3>
-          <ol><li>Open in Chrome</li><li>⋮ → Add to Home Screen</li><li>Add</li></ol>
-        </div>
-        <div class="install-card">
-          <div class="picon ios-icon">
-            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#000"/>
-            <path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="white"/>
-            <path d="M4 20c0-3.31 3.58-6 8-6s8 2.69 8 6" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </div>
-          <h3>iPhone / iPad</h3>
-          <ol><li>Open in Safari</li><li>Share ↑</li><li>Add to Home Screen</li></ol>
-        </div>
-        <div class="install-card">
-          <div class="picon pc-icon">
-            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#0078D4"/>
-            <rect x="4" y="5" width="16" height="11" rx="1" stroke="white" stroke-width="1.5"/>
-            <path d="M8 19h8M12 16v3" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </div>
-          <h3>Windows / Mac</h3>
-          <ol><li>Open Chrome/Edge</li><li>Install ⊕</li><li>Install</li></ol>
-        </div>
-      </div>
-    </section>
-    <section class="disclaimer-section"><p class="disclaimer">⚠ Supplements — does not replace — emergency services.</p></section>
-  </section>
-  <section class="lang-section" id="lang-pt" lang="pt" dir="ltr">
-    <header class="page-hero">
-      <h1 class="hero-title">Sinal de Emergência SOS</h1>
-      <p class="hero-tagline">Audio SOS · Flash · Speech · GPS</p>
-      <div class="manifesto-badges"><span class="mbadge">100% Free</span><span class="mbadge">No Ads</span><span class="mbadge">No Data</span><span class="mbadge">Works Offline</span></div>
-      <p class="hero-about">Ferramenta SOS de emergência sem internet. Código Morse, flash, síntese de voz, GPS.</p>
-    </header>
-    <div class="sos-panel">
-      <div class="morse-visual">· · · &nbsp; — — — &nbsp; · · ·</div>
-      <div>
-        <button class="sos-start" aria-pressed="false">▶ ACTIVATE SOS</button>
-        <button class="sos-stop">■ STOP</button>
-      </div>
-      <div class="tool-row">
-        <button class="tool-btn flash-btn">💡 Screen Flash</button>
-        <button class="tool-btn gps-btn">📍 Copy GPS</button>
-      </div>
-    </div>
-    <section class="cards-section">
-      <h2 class="section-h">How It Works</h2>
-      <div class="cards-grid"><details class="card"><summary class="card-head"><span class="card-title">ACTIVATE SOS</span><span class="chevron">▾</span></summary><div class="card-body">Starts continuous audio morse code (···---···). Screen stays on. Vibration activated.</div></details><details class="card"><summary class="card-head"><span class="card-title">Screen Flash</span><span class="chevron">▾</span></summary><div class="card-body">Alternating white/black flashes in SOS pattern. Visible at distance.</div></details><details class="card"><summary class="card-head"><span class="card-title">Voice Message</span><span class="chevron">▾</span></summary><div class="card-body">Speech synthesis broadcasts your help message aloud.</div></details><details class="card"><summary class="card-head"><span class="card-title">GPS Location</span><span class="chevron">▾</span></summary><div class="card-body">Copies your coordinates to clipboard for sharing.</div></details><details class="card"><summary class="card-head"><span class="card-title">SOS Morse Code</span><span class="chevron">▾</span></summary><div class="card-body">· · ·  — — —  · · · (3 dots · 3 dashes · 3 dots). International distress signal.</div></details><details class="card"><summary class="card-head"><span class="card-title">Emergency Numbers</span><span class="chevron">▾</span></summary><div class="card-body">International: 112 | USA: 911 | UK: 999</div></details></div>
-    </section>
-    
-    <section class="install-section">
-      <h2 class="section-h">Install for Emergency Access</h2>
-      <p class="install-note">✓ Works offline after install.</p>
-      <div class="install-grid">
-        <div class="install-card">
-          <div class="picon android-icon">
-            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#3DDC84"/>
-            <path d="M6.5 15.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="white"/>
-            <path d="M5 12.5h14M7 7l2.5 4h5L17 7" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="8" cy="6.5" r="1" fill="white"/><circle cx="16" cy="6.5" r="1" fill="white"/></svg>
-          </div>
-          <h3>Android</h3>
-          <ol><li>Open in Chrome</li><li>⋮ → Add to Home Screen</li><li>Add</li></ol>
-        </div>
-        <div class="install-card">
-          <div class="picon ios-icon">
-            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#000"/>
-            <path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="white"/>
-            <path d="M4 20c0-3.31 3.58-6 8-6s8 2.69 8 6" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </div>
-          <h3>iPhone / iPad</h3>
-          <ol><li>Open in Safari</li><li>Share ↑</li><li>Add to Home Screen</li></ol>
-        </div>
-        <div class="install-card">
-          <div class="picon pc-icon">
-            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#0078D4"/>
-            <rect x="4" y="5" width="16" height="11" rx="1" stroke="white" stroke-width="1.5"/>
-            <path d="M8 19h8M12 16v3" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </div>
-          <h3>Windows / Mac</h3>
-          <ol><li>Open Chrome/Edge</li><li>Install ⊕</li><li>Install</li></ol>
-        </div>
-      </div>
-    </section>
-    <section class="disclaimer-section"><p class="disclaimer">⚠ Supplements — does not replace — emergency services.</p></section>
-  </section>
-  <section class="lang-section" id="lang-ru" lang="ru" dir="ltr">
-    <header class="page-hero">
-      <h1 class="hero-title">Аварийный сигнал SOS</h1>
-      <p class="hero-tagline">Audio SOS · Flash · Speech · GPS</p>
-      <div class="manifesto-badges"><span class="mbadge">100% Free</span><span class="mbadge">No Ads</span><span class="mbadge">No Data</span><span class="mbadge">Works Offline</span></div>
-      <p class="hero-about">Аварийный инструмент без интернета. Азбука Морзе, вспышка, синтез речи, GPS.</p>
-    </header>
-    <div class="sos-panel">
-      <div class="morse-visual">· · · &nbsp; — — — &nbsp; · · ·</div>
-      <div>
-        <button class="sos-start" aria-pressed="false">▶ ACTIVATE SOS</button>
-        <button class="sos-stop">■ STOP</button>
-      </div>
-      <div class="tool-row">
-        <button class="tool-btn flash-btn">💡 Screen Flash</button>
-        <button class="tool-btn gps-btn">📍 Copy GPS</button>
-      </div>
-    </div>
-    <section class="cards-section">
-      <h2 class="section-h">How It Works</h2>
-      <div class="cards-grid"><details class="card"><summary class="card-head"><span class="card-title">ACTIVATE SOS</span><span class="chevron">▾</span></summary><div class="card-body">Starts continuous audio morse code (···---···). Screen stays on. Vibration activated.</div></details><details class="card"><summary class="card-head"><span class="card-title">Screen Flash</span><span class="chevron">▾</span></summary><div class="card-body">Alternating white/black flashes in SOS pattern. Visible at distance.</div></details><details class="card"><summary class="card-head"><span class="card-title">Voice Message</span><span class="chevron">▾</span></summary><div class="card-body">Speech synthesis broadcasts your help message aloud.</div></details><details class="card"><summary class="card-head"><span class="card-title">GPS Location</span><span class="chevron">▾</span></summary><div class="card-body">Copies your coordinates to clipboard for sharing.</div></details><details class="card"><summary class="card-head"><span class="card-title">SOS Morse Code</span><span class="chevron">▾</span></summary><div class="card-body">· · ·  — — —  · · · (3 dots · 3 dashes · 3 dots). International distress signal.</div></details><details class="card"><summary class="card-head"><span class="card-title">Emergency Numbers</span><span class="chevron">▾</span></summary><div class="card-body">International: 112 | USA: 911 | UK: 999</div></details></div>
-    </section>
-    
-    <section class="install-section">
-      <h2 class="section-h">Install for Emergency Access</h2>
-      <p class="install-note">✓ Works offline after install.</p>
-      <div class="install-grid">
-        <div class="install-card">
-          <div class="picon android-icon">
-            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#3DDC84"/>
-            <path d="M6.5 15.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="white"/>
-            <path d="M5 12.5h14M7 7l2.5 4h5L17 7" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="8" cy="6.5" r="1" fill="white"/><circle cx="16" cy="6.5" r="1" fill="white"/></svg>
-          </div>
-          <h3>Android</h3>
-          <ol><li>Open in Chrome</li><li>⋮ → Add to Home Screen</li><li>Add</li></ol>
-        </div>
-        <div class="install-card">
-          <div class="picon ios-icon">
-            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#000"/>
-            <path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="white"/>
-            <path d="M4 20c0-3.31 3.58-6 8-6s8 2.69 8 6" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </div>
-          <h3>iPhone / iPad</h3>
-          <ol><li>Open in Safari</li><li>Share ↑</li><li>Add to Home Screen</li></ol>
-        </div>
-        <div class="install-card">
-          <div class="picon pc-icon">
-            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#0078D4"/>
-            <rect x="4" y="5" width="16" height="11" rx="1" stroke="white" stroke-width="1.5"/>
-            <path d="M8 19h8M12 16v3" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </div>
-          <h3>Windows / Mac</h3>
-          <ol><li>Open Chrome/Edge</li><li>Install ⊕</li><li>Install</li></ol>
-        </div>
-      </div>
-    </section>
-    <section class="disclaimer-section"><p class="disclaimer">⚠ Supplements — does not replace — emergency services.</p></section>
-  </section>
-  <section class="lang-section" id="lang-zh" lang="zh" dir="ltr">
-    <header class="page-hero">
-      <h1 class="hero-title">SOS紧急求救信号</h1>
-      <p class="hero-tagline">Audio SOS · Flash · Speech · GPS</p>
-      <div class="manifesto-badges"><span class="mbadge">100% Free</span><span class="mbadge">No Ads</span><span class="mbadge">No Data</span><span class="mbadge">Works Offline</span></div>
-      <p class="hero-about">无需网络的紧急SOS工具。摩尔斯电码、屏幕闪光、语音合成、GPS。</p>
-    </header>
-    <div class="sos-panel">
-      <div class="morse-visual">· · · &nbsp; — — — &nbsp; · · ·</div>
-      <div>
-        <button class="sos-start" aria-pressed="false">▶ ACTIVATE SOS</button>
-        <button class="sos-stop">■ STOP</button>
-      </div>
-      <div class="tool-row">
-        <button class="tool-btn flash-btn">💡 Screen Flash</button>
-        <button class="tool-btn gps-btn">📍 Copy GPS</button>
-      </div>
-    </div>
-    <section class="cards-section">
-      <h2 class="section-h">How It Works</h2>
-      <div class="cards-grid"><details class="card"><summary class="card-head"><span class="card-title">ACTIVATE SOS</span><span class="chevron">▾</span></summary><div class="card-body">Starts continuous audio morse code (···---···). Screen stays on. Vibration activated.</div></details><details class="card"><summary class="card-head"><span class="card-title">Screen Flash</span><span class="chevron">▾</span></summary><div class="card-body">Alternating white/black flashes in SOS pattern. Visible at distance.</div></details><details class="card"><summary class="card-head"><span class="card-title">Voice Message</span><span class="chevron">▾</span></summary><div class="card-body">Speech synthesis broadcasts your help message aloud.</div></details><details class="card"><summary class="card-head"><span class="card-title">GPS Location</span><span class="chevron">▾</span></summary><div class="card-body">Copies your coordinates to clipboard for sharing.</div></details><details class="card"><summary class="card-head"><span class="card-title">SOS Morse Code</span><span class="chevron">▾</span></summary><div class="card-body">· · ·  — — —  · · · (3 dots · 3 dashes · 3 dots). International distress signal.</div></details><details class="card"><summary class="card-head"><span class="card-title">Emergency Numbers</span><span class="chevron">▾</span></summary><div class="card-body">International: 112 | USA: 911 | UK: 999</div></details></div>
-    </section>
-    
-    <section class="install-section">
-      <h2 class="section-h">Install for Emergency Access</h2>
-      <p class="install-note">✓ Works offline after install.</p>
-      <div class="install-grid">
-        <div class="install-card">
-          <div class="picon android-icon">
-            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#3DDC84"/>
-            <path d="M6.5 15.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="white"/>
-            <path d="M5 12.5h14M7 7l2.5 4h5L17 7" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="8" cy="6.5" r="1" fill="white"/><circle cx="16" cy="6.5" r="1" fill="white"/></svg>
-          </div>
-          <h3>Android</h3>
-          <ol><li>Open in Chrome</li><li>⋮ → Add to Home Screen</li><li>Add</li></ol>
-        </div>
-        <div class="install-card">
-          <div class="picon ios-icon">
-            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#000"/>
-            <path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="white"/>
-            <path d="M4 20c0-3.31 3.58-6 8-6s8 2.69 8 6" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </div>
-          <h3>iPhone / iPad</h3>
-          <ol><li>Open in Safari</li><li>Share ↑</li><li>Add to Home Screen</li></ol>
-        </div>
-        <div class="install-card">
-          <div class="picon pc-icon">
-            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#0078D4"/>
-            <rect x="4" y="5" width="16" height="11" rx="1" stroke="white" stroke-width="1.5"/>
-            <path d="M8 19h8M12 16v3" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </div>
-          <h3>Windows / Mac</h3>
-          <ol><li>Open Chrome/Edge</li><li>Install ⊕</li><li>Install</li></ol>
-        </div>
-      </div>
-    </section>
-    <section class="disclaimer-section"><p class="disclaimer">⚠ Supplements — does not replace — emergency services.</p></section>
-  </section>
-  <section class="lang-section" id="lang-de" lang="de" dir="ltr">
-    <header class="page-hero">
-      <h1 class="hero-title">SOS Notsignal</h1>
-      <p class="hero-tagline">Audio SOS · Flash · Speech · GPS</p>
-      <div class="manifesto-badges"><span class="mbadge">100% Free</span><span class="mbadge">No Ads</span><span class="mbadge">No Data</span><span class="mbadge">Works Offline</span></div>
-      <p class="hero-about">Notfalltool ohne Internet. Morsecode, Bildschirmblitz, Sprachsynthese, GPS.</p>
-    </header>
-    <div class="sos-panel">
-      <div class="morse-visual">· · · &nbsp; — — — &nbsp; · · ·</div>
-      <div>
-        <button class="sos-start" aria-pressed="false">▶ ACTIVATE SOS</button>
-        <button class="sos-stop">■ STOP</button>
-      </div>
-      <div class="tool-row">
-        <button class="tool-btn flash-btn">💡 Screen Flash</button>
-        <button class="tool-btn gps-btn">📍 Copy GPS</button>
-      </div>
-    </div>
-    <section class="cards-section">
-      <h2 class="section-h">How It Works</h2>
-      <div class="cards-grid"><details class="card"><summary class="card-head"><span class="card-title">ACTIVATE SOS</span><span class="chevron">▾</span></summary><div class="card-body">Starts continuous audio morse code (···---···). Screen stays on. Vibration activated.</div></details><details class="card"><summary class="card-head"><span class="card-title">Screen Flash</span><span class="chevron">▾</span></summary><div class="card-body">Alternating white/black flashes in SOS pattern. Visible at distance.</div></details><details class="card"><summary class="card-head"><span class="card-title">Voice Message</span><span class="chevron">▾</span></summary><div class="card-body">Speech synthesis broadcasts your help message aloud.</div></details><details class="card"><summary class="card-head"><span class="card-title">GPS Location</span><span class="chevron">▾</span></summary><div class="card-body">Copies your coordinates to clipboard for sharing.</div></details><details class="card"><summary class="card-head"><span class="card-title">SOS Morse Code</span><span class="chevron">▾</span></summary><div class="card-body">· · ·  — — —  · · · (3 dots · 3 dashes · 3 dots). International distress signal.</div></details><details class="card"><summary class="card-head"><span class="card-title">Emergency Numbers</span><span class="chevron">▾</span></summary><div class="card-body">International: 112 | USA: 911 | UK: 999</div></details></div>
-    </section>
-    
-    <section class="install-section">
-      <h2 class="section-h">Install for Emergency Access</h2>
-      <p class="install-note">✓ Works offline after install.</p>
-      <div class="install-grid">
-        <div class="install-card">
-          <div class="picon android-icon">
-            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#3DDC84"/>
-            <path d="M6.5 15.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="white"/>
-            <path d="M5 12.5h14M7 7l2.5 4h5L17 7" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="8" cy="6.5" r="1" fill="white"/><circle cx="16" cy="6.5" r="1" fill="white"/></svg>
-          </div>
-          <h3>Android</h3>
-          <ol><li>Open in Chrome</li><li>⋮ → Add to Home Screen</li><li>Add</li></ol>
-        </div>
-        <div class="install-card">
-          <div class="picon ios-icon">
-            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#000"/>
-            <path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="white"/>
-            <path d="M4 20c0-3.31 3.58-6 8-6s8 2.69 8 6" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </div>
-          <h3>iPhone / iPad</h3>
-          <ol><li>Open in Safari</li><li>Share ↑</li><li>Add to Home Screen</li></ol>
-        </div>
-        <div class="install-card">
-          <div class="picon pc-icon">
-            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#0078D4"/>
-            <rect x="4" y="5" width="16" height="11" rx="1" stroke="white" stroke-width="1.5"/>
-            <path d="M8 19h8M12 16v3" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </div>
-          <h3>Windows / Mac</h3>
-          <ol><li>Open Chrome/Edge</li><li>Install ⊕</li><li>Install</li></ol>
-        </div>
-      </div>
-    </section>
-    <section class="disclaimer-section"><p class="disclaimer">⚠ Supplements — does not replace — emergency services.</p></section>
-  </section>
-  <section class="lang-section" id="lang-fr" lang="fr" dir="ltr">
-    <header class="page-hero">
-      <h1 class="hero-title">Signal d'Urgence SOS</h1>
-      <p class="hero-tagline">Audio SOS · Flash · Speech · GPS</p>
-      <div class="manifesto-badges"><span class="mbadge">100% Free</span><span class="mbadge">No Ads</span><span class="mbadge">No Data</span><span class="mbadge">Works Offline</span></div>
-      <p class="hero-about">Outil SOS d'urgence sans internet. Code Morse, flash, synthèse vocale, GPS.</p>
-    </header>
-    <div class="sos-panel">
-      <div class="morse-visual">· · · &nbsp; — — — &nbsp; · · ·</div>
-      <div>
-        <button class="sos-start" aria-pressed="false">▶ ACTIVATE SOS</button>
-        <button class="sos-stop">■ STOP</button>
-      </div>
-      <div class="tool-row">
-        <button class="tool-btn flash-btn">💡 Screen Flash</button>
-        <button class="tool-btn gps-btn">📍 Copy GPS</button>
-      </div>
-    </div>
-    <section class="cards-section">
-      <h2 class="section-h">How It Works</h2>
-      <div class="cards-grid"><details class="card"><summary class="card-head"><span class="card-title">ACTIVATE SOS</span><span class="chevron">▾</span></summary><div class="card-body">Starts continuous audio morse code (···---···). Screen stays on. Vibration activated.</div></details><details class="card"><summary class="card-head"><span class="card-title">Screen Flash</span><span class="chevron">▾</span></summary><div class="card-body">Alternating white/black flashes in SOS pattern. Visible at distance.</div></details><details class="card"><summary class="card-head"><span class="card-title">Voice Message</span><span class="chevron">▾</span></summary><div class="card-body">Speech synthesis broadcasts your help message aloud.</div></details><details class="card"><summary class="card-head"><span class="card-title">GPS Location</span><span class="chevron">▾</span></summary><div class="card-body">Copies your coordinates to clipboard for sharing.</div></details><details class="card"><summary class="card-head"><span class="card-title">SOS Morse Code</span><span class="chevron">▾</span></summary><div class="card-body">· · ·  — — —  · · · (3 dots · 3 dashes · 3 dots). International distress signal.</div></details><details class="card"><summary class="card-head"><span class="card-title">Emergency Numbers</span><span class="chevron">▾</span></summary><div class="card-body">International: 112 | USA: 911 | UK: 999</div></details></div>
-    </section>
-    
-    <section class="install-section">
-      <h2 class="section-h">Install for Emergency Access</h2>
-      <p class="install-note">✓ Works offline after install.</p>
-      <div class="install-grid">
-        <div class="install-card">
-          <div class="picon android-icon">
-            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#3DDC84"/>
-            <path d="M6.5 15.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="white"/>
-            <path d="M5 12.5h14M7 7l2.5 4h5L17 7" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="8" cy="6.5" r="1" fill="white"/><circle cx="16" cy="6.5" r="1" fill="white"/></svg>
-          </div>
-          <h3>Android</h3>
-          <ol><li>Open in Chrome</li><li>⋮ → Add to Home Screen</li><li>Add</li></ol>
-        </div>
-        <div class="install-card">
-          <div class="picon ios-icon">
-            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#000"/>
-            <path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="white"/>
-            <path d="M4 20c0-3.31 3.58-6 8-6s8 2.69 8 6" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </div>
-          <h3>iPhone / iPad</h3>
-          <ol><li>Open in Safari</li><li>Share ↑</li><li>Add to Home Screen</li></ol>
-        </div>
-        <div class="install-card">
-          <div class="picon pc-icon">
-            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#0078D4"/>
-            <rect x="4" y="5" width="16" height="11" rx="1" stroke="white" stroke-width="1.5"/>
-            <path d="M8 19h8M12 16v3" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </div>
-          <h3>Windows / Mac</h3>
-          <ol><li>Open Chrome/Edge</li><li>Install ⊕</li><li>Install</li></ol>
-        </div>
-      </div>
-    </section>
-    <section class="disclaimer-section"><p class="disclaimer">⚠ Supplements — does not replace — emergency services.</p></section>
-  </section>
-  <section class="lang-section" id="lang-ja" lang="ja" dir="ltr">
-    <header class="page-hero">
-      <h1 class="hero-title">SOS緊急信号</h1>
-      <p class="hero-tagline">Audio SOS · Flash · Speech · GPS</p>
-      <div class="manifesto-badges"><span class="mbadge">100% Free</span><span class="mbadge">No Ads</span><span class="mbadge">No Data</span><span class="mbadge">Works Offline</span></div>
-      <p class="hero-about">インターネット不要の緊急SOSツール。モールス信号、画面フラッシュ、音声合成、GPS。</p>
-    </header>
-    <div class="sos-panel">
-      <div class="morse-visual">· · · &nbsp; — — — &nbsp; · · ·</div>
-      <div>
-        <button class="sos-start" aria-pressed="false">▶ ACTIVATE SOS</button>
-        <button class="sos-stop">■ STOP</button>
-      </div>
-      <div class="tool-row">
-        <button class="tool-btn flash-btn">💡 Screen Flash</button>
-        <button class="tool-btn gps-btn">📍 Copy GPS</button>
-      </div>
-    </div>
-    <section class="cards-section">
-      <h2 class="section-h">How It Works</h2>
-      <div class="cards-grid"><details class="card"><summary class="card-head"><span class="card-title">ACTIVATE SOS</span><span class="chevron">▾</span></summary><div class="card-body">Starts continuous audio morse code (···---···). Screen stays on. Vibration activated.</div></details><details class="card"><summary class="card-head"><span class="card-title">Screen Flash</span><span class="chevron">▾</span></summary><div class="card-body">Alternating white/black flashes in SOS pattern. Visible at distance.</div></details><details class="card"><summary class="card-head"><span class="card-title">Voice Message</span><span class="chevron">▾</span></summary><div class="card-body">Speech synthesis broadcasts your help message aloud.</div></details><details class="card"><summary class="card-head"><span class="card-title">GPS Location</span><span class="chevron">▾</span></summary><div class="card-body">Copies your coordinates to clipboard for sharing.</div></details><details class="card"><summary class="card-head"><span class="card-title">SOS Morse Code</span><span class="chevron">▾</span></summary><div class="card-body">· · ·  — — —  · · · (3 dots · 3 dashes · 3 dots). International distress signal.</div></details><details class="card"><summary class="card-head"><span class="card-title">Emergency Numbers</span><span class="chevron">▾</span></summary><div class="card-body">International: 112 | USA: 911 | UK: 999</div></details></div>
-    </section>
-    
-    <section class="install-section">
-      <h2 class="section-h">Install for Emergency Access</h2>
-      <p class="install-note">✓ Works offline after install.</p>
-      <div class="install-grid">
-        <div class="install-card">
-          <div class="picon android-icon">
-            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#3DDC84"/>
-            <path d="M6.5 15.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="white"/>
-            <path d="M5 12.5h14M7 7l2.5 4h5L17 7" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="8" cy="6.5" r="1" fill="white"/><circle cx="16" cy="6.5" r="1" fill="white"/></svg>
-          </div>
-          <h3>Android</h3>
-          <ol><li>Open in Chrome</li><li>⋮ → Add to Home Screen</li><li>Add</li></ol>
-        </div>
-        <div class="install-card">
-          <div class="picon ios-icon">
-            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#000"/>
-            <path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill="white"/>
-            <path d="M4 20c0-3.31 3.58-6 8-6s8 2.69 8 6" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </div>
-          <h3>iPhone / iPad</h3>
-          <ol><li>Open in Safari</li><li>Share ↑</li><li>Add to Home Screen</li></ol>
-        </div>
-        <div class="install-card">
-          <div class="picon pc-icon">
-            <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#0078D4"/>
-            <rect x="4" y="5" width="16" height="11" rx="1" stroke="white" stroke-width="1.5"/>
-            <path d="M8 19h8M12 16v3" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </div>
-          <h3>Windows / Mac</h3>
-          <ol><li>Open Chrome/Edge</li><li>Install ⊕</li><li>Install</li></ol>
-        </div>
-      </div>
-    </section>
-    <section class="disclaimer-section"><p class="disclaimer">⚠ Supplements — does not replace — emergency services.</p></section>
-  </section>
-</main>
-
-<footer class="site-footer">
-  <p class="footer-dev">Developed by <strong>Mustafa SOYLU</strong> — built for humanity, free forever.</p>
-  <div class="footer-links">
-    <a class="footer-link fl-gh" href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>GitHub
-    </a>
-    <a class="footer-link fl-li" href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn
-    </a>
-    <a class="footer-link fl-x" href="https://x.com/mustafasoylu" target="_blank" rel="noopener">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>X
-    </a>
-    <a class="footer-link fl-star" href="https://github.com/mustafa-soylu-full-stack-developer/sos-signal" target="_blank" rel="noopener">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>Star
-    </a>
-    <a class="footer-link fl-sug" href="https://github.com/mustafa-soylu-full-stack-developer/sos-signal/issues/new?labels=suggestion&title=%5BSUGGESTION%5D+&assignees=mustafa-soylu-full-stack-developer" target="_blank" rel="noopener">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Suggest
-    </a>
+<nav class="nav">
+  <span class="nav-brand" id="nav-t">SOS Emergency Signal</span>
+  <span class="nav-pill">✓ Offline · Free · No Ads</span>
+</nav>
+<div class="lbar"><div class="lbar-inner"><button class="lb" data-lang="en" type="button"><span>🇬🇧</span> English</button><button class="lb" data-lang="tr" type="button"><span>🇹🇷</span> Türkçe</button><button class="lb" data-lang="ar" type="button"><span>🇸🇦</span> العربية</button><button class="lb" data-lang="es" type="button"><span>🇪🇸</span> Español</button><button class="lb" data-lang="pt" type="button"><span>🇧🇷</span> Português</button><button class="lb" data-lang="ru" type="button"><span>🇷🇺</span> Русский</button><button class="lb" data-lang="zh" type="button"><span>🇨🇳</span> 中文</button><button class="lb" data-lang="de" type="button"><span>🇩🇪</span> Deutsch</button><button class="lb" data-lang="fr" type="button"><span>🇫🇷</span> Français</button><button class="lb" data-lang="ja" type="button"><span>🇯🇵</span> 日本語</button></div></div>
+<div class="wrap">
+<div class="ls" id="l-en" data-dir="ltr" data-title="SOS Emergency Signal">
+  <div class="hero">
+    <h1 class="hero-title">SOS Emergency Signal</h1>
+    <p class="hero-sub">Audio morse · Screen flash · Speech · GPS · Vibration</p>
+    <div class="badges"><span class="badge">100% Free</span><span class="badge">No Ads</span><span class="badge">No Tracking</span><span class="badge">Works Offline</span><span class="badge">10 Languages</span><span class="badge">PWA</span></div>
+    <p class="hero-about">Emergency SOS distress tool that works without internet. Sends audio morse code (···---···), flashes screen, synthesizes speech, copies GPS location, and vibrates. Add to home screen for instant one-tap access when every second counts.</p>
   </div>
-  <p class="privacy-note">No ads · No tracking · No data collection · MIT License</p>
+  <p class="sec-title">How It Works</p>
+  <div class="cards"><details class="card">
+  <summary>ACTIVATE SOS Button<span class="arrow">▾</span></summary>
+  <div class="card-body">Press to start continuous audio morse code <strong>(···---···)</strong> through your device speaker. The SOS pattern repeats automatically until you press STOP.<br><br><strong>Wake Lock:</strong> Screen stays on automatically while SOS is active — your signal won't be interrupted by the screen turning off.<br><br><strong>Vibration:</strong> On supported devices, a haptic SOS pattern activates simultaneously with audio — useful when sound is not effective.</div>
+</details>
+<details class="card">
+  <summary>Screen Flash SOS<span class="arrow">▾</span></summary>
+  <div class="card-body">Triggers alternating white/black screen flashes in SOS pattern (3 short · 3 long · 3 short). Visible at significant distance and in darkness.<br><br>Use when:<br>• Sound may not carry (wind, water, enclosed spaces)<br>• Visual signal is more appropriate<br>• Night signaling to aircraft or rescuers<br><br>Standard SOS flash rate: 190ms per flash.</div>
+</details>
+<details class="card">
+  <summary>Broadcast Voice Message<span class="arrow">▾</span></summary>
+  <div class="card-body">Uses your device's built-in speech synthesis to speak your help message aloud in the device language.<br><br>Default message: 'HELP! Emergency assistance needed. Please call emergency services immediately. SOS.'<br><br>You can edit this message before broadcasting — include your location, situation, or any specific information that helps rescuers.</div>
+</details>
+<details class="card">
+  <summary>Copy GPS Location<span class="arrow">▾</span></summary>
+  <div class="card-body">Requests your device GPS coordinates and copies them to clipboard for immediate sharing.<br><br><strong>How to use:</strong><br>1. Press Copy GPS Location<br>2. Paste coordinates into SMS, WhatsApp, or any app<br>3. Send to emergency contact or rescuers<br><br>Coordinates are in decimal format (latitude, longitude) compatible with all mapping apps.</div>
+</details>
+<details class="card">
+  <summary>SOS in Morse Code<span class="arrow">▾</span></summary>
+  <div class="card-body">Pattern: <strong>· · · &nbsp; — — — &nbsp; · · ·</strong><br>(3 short · 3 long · 3 short)<br><br>Adopted as international distress signal at the Berlin Radiotelegraph Convention, 1906. Chosen because it is fast to transmit and impossible to confuse with any other signal.<br><br>Universally recognized in audio (3 short beeps, 3 long beeps, 3 short beeps), visual (3 short flashes, 3 long flashes, 3 short flashes), and physical forms (tapping on walls or pipes).</div>
+</details>
+<details class="card">
+  <summary>Emergency Rules<span class="arrow">▾</span></summary>
+  <div class="card-body">• <strong>112 works in most countries worldwide</strong> — use this if unsure of local number<br>• If lost or trapped: <strong>stay where you are</strong>. Rescuers always search the last known location first<br>• Three of anything = universally recognized distress: 3 flashes, 3 blasts, 3 fires in triangle<br>• Conserve battery: lower screen brightness, disable WiFi and Bluetooth while using SOS<br>• Text messages often reach when voice calls fail in weak signal areas<br>• If underwater or buried: tap SOS (3 short, 3 long, 3 short) on metal pipes or hard surfaces</div>
+</details>
+<details class="card">
+  <summary>Emergency Numbers<span class="arrow">▾</span></summary>
+  <div class="card-body"><strong>International: 112</strong> (works in most countries)<br>USA / Canada: 911<br>UK: 999<br>Turkey: 112<br>Germany: 110 / 112<br>France: 15 / 17 / 18<br>Japan: 110 / 119<br>China: 110 / 119 / 120<br>Australia: 000<br>Brazil: 190 / 192 / 193<br>India: 112<br>Russia: 112<br><br><strong>Save offline — internet may be unavailable.</strong></div>
+</details>
+</div>
+  <div class="install-block">
+  <h2 class="install-h">Install on Your Device</h2>
+  <p class="install-note">✓ Once installed, opens instantly — works without internet.</p>
+  <div class="install-grid">
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#3DDC84"/>
+  <circle cx="13" cy="27" r="2.5" fill="white"/>
+  <circle cx="27" cy="27" r="2.5" fill="white"/>
+  <path d="M9 23h22M12 14l3.5 6h9L28 14" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="14" cy="12" r="1.5" fill="white"/>
+  <circle cx="26" cy="12" r="1.5" fill="white"/>
+</svg></div>
+      <strong>Android</strong>
+      <ol><li>Open in Chrome</li><li>Tap ⋮ menu → Add to Home Screen</li><li>Tap Add</li></ol>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#000"/>
+  <circle cx="20" cy="15" r="5" fill="white"/>
+  <path d="M8 32c0-5.52 5.37-10 12-10s12 4.48 12 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>iPhone / iPad</strong>
+      <ol><li>Open in Safari</li><li>Tap Share button ↑</li><li>Tap Add to Home Screen</li></ol>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#0078D4"/>
+  <rect x="8" y="10" width="24" height="16" rx="2" stroke="white" stroke-width="2"/>
+  <path d="M14 30h12M20 26v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>Windows / Mac</strong>
+      <ol><li>Open in Chrome or Edge</li><li>Click install icon ⊕ in address bar</li><li>Click Install</li></ol>
+    </div>
+  </div>
+</div>
+  <p class="disclaimer">⚠ This supplements — does not replace — calling local emergency services. Always call 112 or your local number first when possible.</p>
+</div>
+<div class="ls" id="l-tr" data-dir="ltr" data-title="SOS Acil Sinyal">
+  <div class="hero">
+    <h1 class="hero-title">SOS Acil Sinyal</h1>
+    <p class="hero-sub">Ses mors · Ekran flaşı · Konuşma · GPS · Titreşim</p>
+    <div class="badges"><span class="badge">Tamamen Ücretsiz</span><span class="badge">Reklam Yok</span><span class="badge">Takip Yok</span><span class="badge">Çevrimdışı</span><span class="badge">10 Dil</span><span class="badge">PWA</span></div>
+    <p class="hero-about">İnternetsiz çalışan acil SOS distres aracı. Ses mors kodu (···---···), ekran flaşı, konuşma sentezi, GPS konum kopyalama ve titreşim. Her saniyenin önemli olduğu anlar için ana ekranınıza ekleyin.</p>
+  </div>
+  <p class="sec-title">Nasıl Çalışır</p>
+  <div class="cards"><details class="card">
+  <summary>SOS AKTİF ET Butonu<span class="arrow">▾</span></summary>
+  <div class="card-body">Cihaz hoparlöründen sürekli ses mors kodu <strong>(···---···)</strong> başlatır. Desen DURDUR'a basılana kadar otomatik tekrarlar.<br><br><strong>Wake Lock:</strong> SOS aktifken ekran otomatik açık kalır — sinyal ekran kapanmasıyla kesilmez.<br><br><strong>Titreşim:</strong> Desteklenen cihazlarda ses ile eş zamanlı haptik SOS deseni aktive olur.</div>
+</details>
+<details class="card">
+  <summary>Ekran Flaşı SOS<span class="arrow">▾</span></summary>
+  <div class="card-body">SOS deseninde (3 kısa · 3 uzun · 3 kısa) beyaz/siyah dönüşümlü ekran flaşları. Uzaktan ve karanlıkta görünür.<br><br>Kullanım alanları: ses taşımadığında (rüzgar, su), gece hava araçlarına veya kurtarıcılara sinyal.</div>
+</details>
+<details class="card">
+  <summary>Sesli Mesaj Yayınla<span class="arrow">▾</span></summary>
+  <div class="card-body">Cihazın yerleşik konuşma sentezi ile yardım mesajını sesli okur.<br><br>Varsayılan mesaj değiştirilebilir — konum, durum veya kurtarıcılar için yardımcı olacak bilgiler eklenebilir.</div>
+</details>
+<details class="card">
+  <summary>GPS Konumunu Kopyala<span class="arrow">▾</span></summary>
+  <div class="card-body">Cihaz GPS koordinatlarını ister ve panoya kopyalar. SMS, WhatsApp veya herhangi bir uygulamaya yapıştırarak paylaş.</div>
+</details>
+<details class="card">
+  <summary>Mors Kodunda SOS<span class="arrow">▾</span></summary>
+  <div class="card-body">Desen: <strong>· · · &nbsp; — — — &nbsp; · · ·</strong><br><br>1906 Berlin Radyotelegraf Sözleşmesi'nde uluslararası distres sinyali olarak kabul edildi. Ses, görsel ve fiziksel formlarla evrensel olarak tanınır.</div>
+</details>
+<details class="card">
+  <summary>Acil Kurallar<span class="arrow">▾</span></summary>
+  <div class="card-body">• <strong>112 çoğu ülkede çalışır</strong><br>• Kaybolursan: <strong>olduğun yerde kal</strong> — kurtarıcılar son bilinen konumu arar<br>• Her şeyin üçü = tehlike sinyali<br>• SMS, sesli aramalar tutmadığında çalışabilir</div>
+</details>
+<details class="card">
+  <summary>Acil Numaralar<span class="arrow">▾</span></summary>
+  <div class="card-body"><strong>Türkiye: 112</strong><br>Uluslararası: 112<br>ABD/Kanada: 911<br>UK: 999<br>Almanya: 110/112<br>Japonya: 110/119<br><br><strong>Çevrimdışı kaydet.</strong></div>
+</details>
+</div>
+  <div class="install-block">
+  <h2 class="install-h">Cihazınıza Kurun</h2>
+  <p class="install-note">✓ Kurulduktan sonra internetsiz açılır.</p>
+  <div class="install-grid">
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#3DDC84"/>
+  <circle cx="13" cy="27" r="2.5" fill="white"/>
+  <circle cx="27" cy="27" r="2.5" fill="white"/>
+  <path d="M9 23h22M12 14l3.5 6h9L28 14" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="14" cy="12" r="1.5" fill="white"/>
+  <circle cx="26" cy="12" r="1.5" fill="white"/>
+</svg></div>
+      <strong>Android</strong>
+      <ol><li>Chrome'da açın</li><li>⋮ menüsü → Ana Ekrana Ekle</li><li>Ekle'ye dokunun</li></ol>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#000"/>
+  <circle cx="20" cy="15" r="5" fill="white"/>
+  <path d="M8 32c0-5.52 5.37-10 12-10s12 4.48 12 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>iPhone / iPad</strong>
+      <ol><li>Safari'de açın</li><li>Paylaş düğmesine ↑ dokunun</li><li>Ana Ekrana Ekle'ye dokunun</li></ol>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#0078D4"/>
+  <rect x="8" y="10" width="24" height="16" rx="2" stroke="white" stroke-width="2"/>
+  <path d="M14 30h12M20 26v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>Windows / Mac</strong>
+      <ol><li>Chrome veya Edge'de açın</li><li>Adres çubuğundaki ⊕ ikonuna tıklayın</li><li>Yükle'ye tıklayın</li></ol>
+    </div>
+  </div>
+</div>
+  <p class="disclaimer">⚠ Bu araç yerel acil servisleri aramayı destekler, yerine geçmez. Mümkün olduğunda önce 112'yi arayın.</p>
+</div>
+<div class="ls" id="l-ar" data-dir="rtl" data-title="إشارة SOS للطوارئ">
+  <div class="hero">
+    <h1 class="hero-title">إشارة SOS للطوارئ</h1>
+    <p class="hero-sub">Audio SOS · Flash · Speech · GPS</p>
+    <div class="badges"><span class="badge">Free</span><span class="badge">No Ads</span><span class="badge">Offline</span><span class="badge">10 Languages</span></div>
+    <p class="hero-about">أداة طوارئ تعمل دون إنترنت. شفرة مورس، وميض، كلام، GPS.</p>
+  </div>
+  <p class="sec-title">How It Works</p>
+  <div class="cards"><details class="card">
+  <summary>ACTIVATE SOS<span class="arrow">▾</span></summary>
+  <div class="card-body">Starts continuous audio morse code (···---···). Screen stays on. Vibration activates.</div>
+</details>
+<details class="card">
+  <summary>Screen Flash<span class="arrow">▾</span></summary>
+  <div class="card-body">Alternating white/black flashes in SOS pattern. Visible at distance.</div>
+</details>
+<details class="card">
+  <summary>Voice Message<span class="arrow">▾</span></summary>
+  <div class="card-body">Speech synthesis speaks your help message aloud. Edit before broadcasting.</div>
+</details>
+<details class="card">
+  <summary>Copy GPS<span class="arrow">▾</span></summary>
+  <div class="card-body">Copies coordinates to clipboard. Paste into any app to share with rescuers.</div>
+</details>
+<details class="card">
+  <summary>SOS Morse Code<span class="arrow">▾</span></summary>
+  <div class="card-body">· · · — — — · · · (3 short · 3 long · 3 short). International distress signal since 1906.</div>
+</details>
+<details class="card">
+  <summary>Emergency Numbers<span class="arrow">▾</span></summary>
+  <div class="card-body">الدولي: 112 | السعودية: 911 | مصر: 123</div>
+</details>
+</div>
+  <div class="install-block">
+  <h2 class="install-h">ثبّت على جهازك</h2>
+  <p class="install-note">✓ يفتح فوراً بدون إنترنت بعد التثبيت.</p>
+  <div class="install-grid">
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#3DDC84"/>
+  <circle cx="13" cy="27" r="2.5" fill="white"/>
+  <circle cx="27" cy="27" r="2.5" fill="white"/>
+  <path d="M9 23h22M12 14l3.5 6h9L28 14" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="14" cy="12" r="1.5" fill="white"/>
+  <circle cx="26" cy="12" r="1.5" fill="white"/>
+</svg></div>
+      <strong>Android</strong>
+      <ol><li>افتح في Chrome</li><li>القائمة ⋮ → إضافة إلى الشاشة الرئيسية</li><li>أضف</li></ol>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#000"/>
+  <circle cx="20" cy="15" r="5" fill="white"/>
+  <path d="M8 32c0-5.52 5.37-10 12-10s12 4.48 12 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>iPhone / iPad</strong>
+      <ol><li>افتح في Safari</li><li>زر المشاركة ↑</li><li>إضافة إلى الشاشة الرئيسية</li></ol>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#0078D4"/>
+  <rect x="8" y="10" width="24" height="16" rx="2" stroke="white" stroke-width="2"/>
+  <path d="M14 30h12M20 26v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>Windows / Mac</strong>
+      <ol><li>افتح في Chrome أو Edge</li><li>أيقونة ⊕ في شريط العنوان</li><li>ثبّت</li></ol>
+    </div>
+  </div>
+</div>
+  <p class="disclaimer">⚠ Supplements — does not replace — calling 112.</p>
+</div>
+<div class="ls" id="l-es" data-dir="ltr" data-title="Señal de Emergencia SOS">
+  <div class="hero">
+    <h1 class="hero-title">Señal de Emergencia SOS</h1>
+    <p class="hero-sub">Audio SOS · Flash · Speech · GPS</p>
+    <div class="badges"><span class="badge">Free</span><span class="badge">No Ads</span><span class="badge">Offline</span><span class="badge">10 Languages</span></div>
+    <p class="hero-about">Herramienta SOS sin internet. Morse, flash, voz, GPS.</p>
+  </div>
+  <p class="sec-title">How It Works</p>
+  <div class="cards"><details class="card">
+  <summary>ACTIVATE SOS<span class="arrow">▾</span></summary>
+  <div class="card-body">Starts continuous audio morse code (···---···). Screen stays on. Vibration activates.</div>
+</details>
+<details class="card">
+  <summary>Screen Flash<span class="arrow">▾</span></summary>
+  <div class="card-body">Alternating white/black flashes in SOS pattern. Visible at distance.</div>
+</details>
+<details class="card">
+  <summary>Voice Message<span class="arrow">▾</span></summary>
+  <div class="card-body">Speech synthesis speaks your help message aloud. Edit before broadcasting.</div>
+</details>
+<details class="card">
+  <summary>Copy GPS<span class="arrow">▾</span></summary>
+  <div class="card-body">Copies coordinates to clipboard. Paste into any app to share with rescuers.</div>
+</details>
+<details class="card">
+  <summary>SOS Morse Code<span class="arrow">▾</span></summary>
+  <div class="card-body">· · · — — — · · · (3 short · 3 long · 3 short). International distress signal since 1906.</div>
+</details>
+<details class="card">
+  <summary>Emergency Numbers<span class="arrow">▾</span></summary>
+  <div class="card-body">España: 112 | México: 911 | Argentina: 911 | Internacional: 112</div>
+</details>
+</div>
+  <div class="install-block">
+  <h2 class="install-h">Instala en tu Dispositivo</h2>
+  <p class="install-note">✓ Una vez instalada, se abre sin internet.</p>
+  <div class="install-grid">
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#3DDC84"/>
+  <circle cx="13" cy="27" r="2.5" fill="white"/>
+  <circle cx="27" cy="27" r="2.5" fill="white"/>
+  <path d="M9 23h22M12 14l3.5 6h9L28 14" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="14" cy="12" r="1.5" fill="white"/>
+  <circle cx="26" cy="12" r="1.5" fill="white"/>
+</svg></div>
+      <strong>Android</strong>
+      <ol><li>Abre en Chrome</li><li>Menú ⋮ → Añadir a pantalla de inicio</li><li>Añadir</li></ol>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#000"/>
+  <circle cx="20" cy="15" r="5" fill="white"/>
+  <path d="M8 32c0-5.52 5.37-10 12-10s12 4.48 12 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>iPhone / iPad</strong>
+      <ol><li>Abre en Safari</li><li>Botón Compartir ↑</li><li>Añadir a pantalla de inicio</li></ol>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#0078D4"/>
+  <rect x="8" y="10" width="24" height="16" rx="2" stroke="white" stroke-width="2"/>
+  <path d="M14 30h12M20 26v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>Windows / Mac</strong>
+      <ol><li>Abre en Chrome o Edge</li><li>Icono ⊕ en la barra</li><li>Instalar</li></ol>
+    </div>
+  </div>
+</div>
+  <p class="disclaimer">⚠ Supplements — does not replace — calling 112.</p>
+</div>
+<div class="ls" id="l-pt" data-dir="ltr" data-title="Sinal de Emergência SOS">
+  <div class="hero">
+    <h1 class="hero-title">Sinal de Emergência SOS</h1>
+    <p class="hero-sub">Audio SOS · Flash · Speech · GPS</p>
+    <div class="badges"><span class="badge">Free</span><span class="badge">No Ads</span><span class="badge">Offline</span><span class="badge">10 Languages</span></div>
+    <p class="hero-about">Ferramenta SOS sem internet. Morse, flash, voz, GPS.</p>
+  </div>
+  <p class="sec-title">How It Works</p>
+  <div class="cards"><details class="card">
+  <summary>ACTIVATE SOS<span class="arrow">▾</span></summary>
+  <div class="card-body">Starts continuous audio morse code (···---···). Screen stays on. Vibration activates.</div>
+</details>
+<details class="card">
+  <summary>Screen Flash<span class="arrow">▾</span></summary>
+  <div class="card-body">Alternating white/black flashes in SOS pattern. Visible at distance.</div>
+</details>
+<details class="card">
+  <summary>Voice Message<span class="arrow">▾</span></summary>
+  <div class="card-body">Speech synthesis speaks your help message aloud. Edit before broadcasting.</div>
+</details>
+<details class="card">
+  <summary>Copy GPS<span class="arrow">▾</span></summary>
+  <div class="card-body">Copies coordinates to clipboard. Paste into any app to share with rescuers.</div>
+</details>
+<details class="card">
+  <summary>SOS Morse Code<span class="arrow">▾</span></summary>
+  <div class="card-body">· · · — — — · · · (3 short · 3 long · 3 short). International distress signal since 1906.</div>
+</details>
+<details class="card">
+  <summary>Emergency Numbers<span class="arrow">▾</span></summary>
+  <div class="card-body">Brasil: 192/190 | Portugal: 112 | Internacional: 112</div>
+</details>
+</div>
+  <div class="install-block">
+  <h2 class="install-h">Instale no Seu Dispositivo</h2>
+  <p class="install-note">✓ Após instalar, abre sem internet.</p>
+  <div class="install-grid">
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#3DDC84"/>
+  <circle cx="13" cy="27" r="2.5" fill="white"/>
+  <circle cx="27" cy="27" r="2.5" fill="white"/>
+  <path d="M9 23h22M12 14l3.5 6h9L28 14" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="14" cy="12" r="1.5" fill="white"/>
+  <circle cx="26" cy="12" r="1.5" fill="white"/>
+</svg></div>
+      <strong>Android</strong>
+      <ol><li>Abra no Chrome</li><li>Menu ⋮ → Adicionar à tela inicial</li><li>Adicionar</li></ol>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#000"/>
+  <circle cx="20" cy="15" r="5" fill="white"/>
+  <path d="M8 32c0-5.52 5.37-10 12-10s12 4.48 12 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>iPhone / iPad</strong>
+      <ol><li>Abra no Safari</li><li>Botão Compartilhar ↑</li><li>Adicionar à tela inicial</li></ol>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#0078D4"/>
+  <rect x="8" y="10" width="24" height="16" rx="2" stroke="white" stroke-width="2"/>
+  <path d="M14 30h12M20 26v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>Windows / Mac</strong>
+      <ol><li>Abra no Chrome ou Edge</li><li>Ícone ⊕ na barra</li><li>Instalar</li></ol>
+    </div>
+  </div>
+</div>
+  <p class="disclaimer">⚠ Supplements — does not replace — calling 112.</p>
+</div>
+<div class="ls" id="l-ru" data-dir="ltr" data-title="Аварийный сигнал SOS">
+  <div class="hero">
+    <h1 class="hero-title">Аварийный сигнал SOS</h1>
+    <p class="hero-sub">Audio SOS · Flash · Speech · GPS</p>
+    <div class="badges"><span class="badge">Free</span><span class="badge">No Ads</span><span class="badge">Offline</span><span class="badge">10 Languages</span></div>
+    <p class="hero-about">Инструмент SOS без интернета. Морзе, вспышка, речь, GPS.</p>
+  </div>
+  <p class="sec-title">How It Works</p>
+  <div class="cards"><details class="card">
+  <summary>ACTIVATE SOS<span class="arrow">▾</span></summary>
+  <div class="card-body">Starts continuous audio morse code (···---···). Screen stays on. Vibration activates.</div>
+</details>
+<details class="card">
+  <summary>Screen Flash<span class="arrow">▾</span></summary>
+  <div class="card-body">Alternating white/black flashes in SOS pattern. Visible at distance.</div>
+</details>
+<details class="card">
+  <summary>Voice Message<span class="arrow">▾</span></summary>
+  <div class="card-body">Speech synthesis speaks your help message aloud. Edit before broadcasting.</div>
+</details>
+<details class="card">
+  <summary>Copy GPS<span class="arrow">▾</span></summary>
+  <div class="card-body">Copies coordinates to clipboard. Paste into any app to share with rescuers.</div>
+</details>
+<details class="card">
+  <summary>SOS Morse Code<span class="arrow">▾</span></summary>
+  <div class="card-body">· · · — — — · · · (3 short · 3 long · 3 short). International distress signal since 1906.</div>
+</details>
+<details class="card">
+  <summary>Emergency Numbers<span class="arrow">▾</span></summary>
+  <div class="card-body">Россия: 112 | Международный: 112</div>
+</details>
+</div>
+  <div class="install-block">
+  <h2 class="install-h">Установите на устройство</h2>
+  <p class="install-note">✓ После установки открывается без интернета.</p>
+  <div class="install-grid">
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#3DDC84"/>
+  <circle cx="13" cy="27" r="2.5" fill="white"/>
+  <circle cx="27" cy="27" r="2.5" fill="white"/>
+  <path d="M9 23h22M12 14l3.5 6h9L28 14" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="14" cy="12" r="1.5" fill="white"/>
+  <circle cx="26" cy="12" r="1.5" fill="white"/>
+</svg></div>
+      <strong>Android</strong>
+      <ol><li>Откройте в Chrome</li><li>Меню ⋮ → На главный экран</li><li>Добавить</li></ol>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#000"/>
+  <circle cx="20" cy="15" r="5" fill="white"/>
+  <path d="M8 32c0-5.52 5.37-10 12-10s12 4.48 12 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>iPhone / iPad</strong>
+      <ol><li>Откройте в Safari</li><li>Кнопка «Поделиться» ↑</li><li>На экран «Домой»</li></ol>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#0078D4"/>
+  <rect x="8" y="10" width="24" height="16" rx="2" stroke="white" stroke-width="2"/>
+  <path d="M14 30h12M20 26v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>Windows / Mac</strong>
+      <ol><li>Откройте в Chrome или Edge</li><li>Значок ⊕ в адресной строке</li><li>Установить</li></ol>
+    </div>
+  </div>
+</div>
+  <p class="disclaimer">⚠ Supplements — does not replace — calling 112.</p>
+</div>
+<div class="ls" id="l-zh" data-dir="ltr" data-title="SOS紧急求救信号">
+  <div class="hero">
+    <h1 class="hero-title">SOS紧急求救信号</h1>
+    <p class="hero-sub">Audio SOS · Flash · Speech · GPS</p>
+    <div class="badges"><span class="badge">Free</span><span class="badge">No Ads</span><span class="badge">Offline</span><span class="badge">10 Languages</span></div>
+    <p class="hero-about">无需网络的紧急SOS工具。摩尔斯、闪光、语音、GPS。</p>
+  </div>
+  <p class="sec-title">How It Works</p>
+  <div class="cards"><details class="card">
+  <summary>ACTIVATE SOS<span class="arrow">▾</span></summary>
+  <div class="card-body">Starts continuous audio morse code (···---···). Screen stays on. Vibration activates.</div>
+</details>
+<details class="card">
+  <summary>Screen Flash<span class="arrow">▾</span></summary>
+  <div class="card-body">Alternating white/black flashes in SOS pattern. Visible at distance.</div>
+</details>
+<details class="card">
+  <summary>Voice Message<span class="arrow">▾</span></summary>
+  <div class="card-body">Speech synthesis speaks your help message aloud. Edit before broadcasting.</div>
+</details>
+<details class="card">
+  <summary>Copy GPS<span class="arrow">▾</span></summary>
+  <div class="card-body">Copies coordinates to clipboard. Paste into any app to share with rescuers.</div>
+</details>
+<details class="card">
+  <summary>SOS Morse Code<span class="arrow">▾</span></summary>
+  <div class="card-body">· · · — — — · · · (3 short · 3 long · 3 short). International distress signal since 1906.</div>
+</details>
+<details class="card">
+  <summary>Emergency Numbers<span class="arrow">▾</span></summary>
+  <div class="card-body">中国: 110/119/120 | 国际: 112</div>
+</details>
+</div>
+  <div class="install-block">
+  <h2 class="install-h">安装到您的设备</h2>
+  <p class="install-note">✓ 安装后无网络即可打开。</p>
+  <div class="install-grid">
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#3DDC84"/>
+  <circle cx="13" cy="27" r="2.5" fill="white"/>
+  <circle cx="27" cy="27" r="2.5" fill="white"/>
+  <path d="M9 23h22M12 14l3.5 6h9L28 14" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="14" cy="12" r="1.5" fill="white"/>
+  <circle cx="26" cy="12" r="1.5" fill="white"/>
+</svg></div>
+      <strong>Android</strong>
+      <ol><li>在Chrome中打开</li><li>菜单⋮ → 添加到主屏幕</li><li>添加</li></ol>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#000"/>
+  <circle cx="20" cy="15" r="5" fill="white"/>
+  <path d="M8 32c0-5.52 5.37-10 12-10s12 4.48 12 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>iPhone / iPad</strong>
+      <ol><li>在Safari中打开</li><li>点击分享按钮↑</li><li>添加到主屏幕</li></ol>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#0078D4"/>
+  <rect x="8" y="10" width="24" height="16" rx="2" stroke="white" stroke-width="2"/>
+  <path d="M14 30h12M20 26v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>Windows / Mac</strong>
+      <ol><li>在Chrome或Edge中打开</li><li>地址栏中的⊕图标</li><li>安装</li></ol>
+    </div>
+  </div>
+</div>
+  <p class="disclaimer">⚠ Supplements — does not replace — calling 112.</p>
+</div>
+<div class="ls" id="l-de" data-dir="ltr" data-title="SOS Notsignal">
+  <div class="hero">
+    <h1 class="hero-title">SOS Notsignal</h1>
+    <p class="hero-sub">Audio SOS · Flash · Speech · GPS</p>
+    <div class="badges"><span class="badge">Free</span><span class="badge">No Ads</span><span class="badge">Offline</span><span class="badge">10 Languages</span></div>
+    <p class="hero-about">Notfalltool ohne Internet. Morse, Blitz, Sprache, GPS.</p>
+  </div>
+  <p class="sec-title">How It Works</p>
+  <div class="cards"><details class="card">
+  <summary>ACTIVATE SOS<span class="arrow">▾</span></summary>
+  <div class="card-body">Starts continuous audio morse code (···---···). Screen stays on. Vibration activates.</div>
+</details>
+<details class="card">
+  <summary>Screen Flash<span class="arrow">▾</span></summary>
+  <div class="card-body">Alternating white/black flashes in SOS pattern. Visible at distance.</div>
+</details>
+<details class="card">
+  <summary>Voice Message<span class="arrow">▾</span></summary>
+  <div class="card-body">Speech synthesis speaks your help message aloud. Edit before broadcasting.</div>
+</details>
+<details class="card">
+  <summary>Copy GPS<span class="arrow">▾</span></summary>
+  <div class="card-body">Copies coordinates to clipboard. Paste into any app to share with rescuers.</div>
+</details>
+<details class="card">
+  <summary>SOS Morse Code<span class="arrow">▾</span></summary>
+  <div class="card-body">· · · — — — · · · (3 short · 3 long · 3 short). International distress signal since 1906.</div>
+</details>
+<details class="card">
+  <summary>Emergency Numbers<span class="arrow">▾</span></summary>
+  <div class="card-body">Deutschland: 110/112 | Österreich: 112 | International: 112</div>
+</details>
+</div>
+  <div class="install-block">
+  <h2 class="install-h">Auf Gerät installieren</h2>
+  <p class="install-note">✓ Nach der Installation ohne Internet nutzbar.</p>
+  <div class="install-grid">
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#3DDC84"/>
+  <circle cx="13" cy="27" r="2.5" fill="white"/>
+  <circle cx="27" cy="27" r="2.5" fill="white"/>
+  <path d="M9 23h22M12 14l3.5 6h9L28 14" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="14" cy="12" r="1.5" fill="white"/>
+  <circle cx="26" cy="12" r="1.5" fill="white"/>
+</svg></div>
+      <strong>Android</strong>
+      <ol><li>In Chrome öffnen</li><li>Menü ⋮ → Zum Startbildschirm</li><li>Hinzufügen</li></ol>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#000"/>
+  <circle cx="20" cy="15" r="5" fill="white"/>
+  <path d="M8 32c0-5.52 5.37-10 12-10s12 4.48 12 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>iPhone / iPad</strong>
+      <ol><li>In Safari öffnen</li><li>Teilen-Schaltfläche ↑</li><li>Zum Startbildschirm</li></ol>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#0078D4"/>
+  <rect x="8" y="10" width="24" height="16" rx="2" stroke="white" stroke-width="2"/>
+  <path d="M14 30h12M20 26v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>Windows / Mac</strong>
+      <ol><li>In Chrome oder Edge öffnen</li><li>Symbol ⊕ in der Adressleiste</li><li>Installieren</li></ol>
+    </div>
+  </div>
+</div>
+  <p class="disclaimer">⚠ Supplements — does not replace — calling 112.</p>
+</div>
+<div class="ls" id="l-fr" data-dir="ltr" data-title="Signal d'Urgence SOS">
+  <div class="hero">
+    <h1 class="hero-title">Signal d'Urgence SOS</h1>
+    <p class="hero-sub">Audio SOS · Flash · Speech · GPS</p>
+    <div class="badges"><span class="badge">Free</span><span class="badge">No Ads</span><span class="badge">Offline</span><span class="badge">10 Languages</span></div>
+    <p class="hero-about">Outil SOS sans internet. Morse, flash, voix, GPS.</p>
+  </div>
+  <p class="sec-title">How It Works</p>
+  <div class="cards"><details class="card">
+  <summary>ACTIVATE SOS<span class="arrow">▾</span></summary>
+  <div class="card-body">Starts continuous audio morse code (···---···). Screen stays on. Vibration activates.</div>
+</details>
+<details class="card">
+  <summary>Screen Flash<span class="arrow">▾</span></summary>
+  <div class="card-body">Alternating white/black flashes in SOS pattern. Visible at distance.</div>
+</details>
+<details class="card">
+  <summary>Voice Message<span class="arrow">▾</span></summary>
+  <div class="card-body">Speech synthesis speaks your help message aloud. Edit before broadcasting.</div>
+</details>
+<details class="card">
+  <summary>Copy GPS<span class="arrow">▾</span></summary>
+  <div class="card-body">Copies coordinates to clipboard. Paste into any app to share with rescuers.</div>
+</details>
+<details class="card">
+  <summary>SOS Morse Code<span class="arrow">▾</span></summary>
+  <div class="card-body">· · · — — — · · · (3 short · 3 long · 3 short). International distress signal since 1906.</div>
+</details>
+<details class="card">
+  <summary>Emergency Numbers<span class="arrow">▾</span></summary>
+  <div class="card-body">France: 15/17/18 | Belgique: 112 | International: 112</div>
+</details>
+</div>
+  <div class="install-block">
+  <h2 class="install-h">Installer sur votre Appareil</h2>
+  <p class="install-note">✓ Après installation, s'ouvre sans internet.</p>
+  <div class="install-grid">
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#3DDC84"/>
+  <circle cx="13" cy="27" r="2.5" fill="white"/>
+  <circle cx="27" cy="27" r="2.5" fill="white"/>
+  <path d="M9 23h22M12 14l3.5 6h9L28 14" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="14" cy="12" r="1.5" fill="white"/>
+  <circle cx="26" cy="12" r="1.5" fill="white"/>
+</svg></div>
+      <strong>Android</strong>
+      <ol><li>Ouvrir dans Chrome</li><li>Menu ⋮ → Ajouter à l'écran d'accueil</li><li>Ajouter</li></ol>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#000"/>
+  <circle cx="20" cy="15" r="5" fill="white"/>
+  <path d="M8 32c0-5.52 5.37-10 12-10s12 4.48 12 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>iPhone / iPad</strong>
+      <ol><li>Ouvrir dans Safari</li><li>Bouton Partager ↑</li><li>Ajouter à l'écran d'accueil</li></ol>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#0078D4"/>
+  <rect x="8" y="10" width="24" height="16" rx="2" stroke="white" stroke-width="2"/>
+  <path d="M14 30h12M20 26v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>Windows / Mac</strong>
+      <ol><li>Ouvrir dans Chrome ou Edge</li><li>Icône ⊕ dans la barre</li><li>Installer</li></ol>
+    </div>
+  </div>
+</div>
+  <p class="disclaimer">⚠ Supplements — does not replace — calling 112.</p>
+</div>
+<div class="ls" id="l-ja" data-dir="ltr" data-title="SOS緊急信号">
+  <div class="hero">
+    <h1 class="hero-title">SOS緊急信号</h1>
+    <p class="hero-sub">Audio SOS · Flash · Speech · GPS</p>
+    <div class="badges"><span class="badge">Free</span><span class="badge">No Ads</span><span class="badge">Offline</span><span class="badge">10 Languages</span></div>
+    <p class="hero-about">インターネット不要のSOSツール。モールス、フラッシュ、音声、GPS。</p>
+  </div>
+  <p class="sec-title">How It Works</p>
+  <div class="cards"><details class="card">
+  <summary>ACTIVATE SOS<span class="arrow">▾</span></summary>
+  <div class="card-body">Starts continuous audio morse code (···---···). Screen stays on. Vibration activates.</div>
+</details>
+<details class="card">
+  <summary>Screen Flash<span class="arrow">▾</span></summary>
+  <div class="card-body">Alternating white/black flashes in SOS pattern. Visible at distance.</div>
+</details>
+<details class="card">
+  <summary>Voice Message<span class="arrow">▾</span></summary>
+  <div class="card-body">Speech synthesis speaks your help message aloud. Edit before broadcasting.</div>
+</details>
+<details class="card">
+  <summary>Copy GPS<span class="arrow">▾</span></summary>
+  <div class="card-body">Copies coordinates to clipboard. Paste into any app to share with rescuers.</div>
+</details>
+<details class="card">
+  <summary>SOS Morse Code<span class="arrow">▾</span></summary>
+  <div class="card-body">· · · — — — · · · (3 short · 3 long · 3 short). International distress signal since 1906.</div>
+</details>
+<details class="card">
+  <summary>Emergency Numbers<span class="arrow">▾</span></summary>
+  <div class="card-body">日本: 110/119 | 国際: 112</div>
+</details>
+</div>
+  <div class="install-block">
+  <h2 class="install-h">デバイスにインストール</h2>
+  <p class="install-note">✓ インストール後はオフラインで即座に開きます。</p>
+  <div class="install-grid">
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#3DDC84"/>
+  <circle cx="13" cy="27" r="2.5" fill="white"/>
+  <circle cx="27" cy="27" r="2.5" fill="white"/>
+  <path d="M9 23h22M12 14l3.5 6h9L28 14" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="14" cy="12" r="1.5" fill="white"/>
+  <circle cx="26" cy="12" r="1.5" fill="white"/>
+</svg></div>
+      <strong>Android</strong>
+      <ol><li>Chromeで開く</li><li>メニュー⋮ → ホーム画面に追加</li><li>追加</li></ol>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#000"/>
+  <circle cx="20" cy="15" r="5" fill="white"/>
+  <path d="M8 32c0-5.52 5.37-10 12-10s12 4.48 12 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>iPhone / iPad</strong>
+      <ol><li>Safariで開く</li><li>共有ボタン↑をタップ</li><li>ホーム画面に追加</li></ol>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#0078D4"/>
+  <rect x="8" y="10" width="24" height="16" rx="2" stroke="white" stroke-width="2"/>
+  <path d="M14 30h12M20 26v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>Windows / Mac</strong>
+      <ol><li>ChromeかEdgeで開く</li><li>アドレスバーの⊕アイコン</li><li>インストール</li></ol>
+    </div>
+  </div>
+</div>
+  <p class="disclaimer">⚠ Supplements — does not replace — calling 112.</p>
+</div>
+
+</div>
+<footer class="foot">
+  <div class="foot-wrap">
+    <p class="foot-dev">Developed by <strong>Mustafa SOYLU</strong> — built for humanity, free forever</p>
+    <div class="foot-links">
+      <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener" class="fl fl-gh"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg> GitHub</a>
+      <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener" class="fl fl-li"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+      <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener" class="fl fl-x"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X</a>
+      <a href="https://github.com/mustafa-soylu-full-stack-developer/sos-signal" target="_blank" rel="noopener" class="fl fl-star"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg> Star</a>
+      <a href="https://github.com/mustafa-soylu-full-stack-developer/sos-signal/issues/new?labels=suggestion&title=%5BSUGGESTION%5D+&assignees=mustafa-soylu-full-stack-developer" target="_blank" rel="noopener" class="fl fl-sug"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Suggest</a>
+    </div>
+    <p class="foot-note">No ads · No tracking · No data collection · MIT License · <a href="https://mustafa-soylu-full-stack-developer.github.io/sos-signal/">Live site</a></p>
+  </div>
 </footer>
 <script>
-
 (function(){
-  "use strict";
-  var SUPPORTED = ["en", "tr", "ar", "es", "pt", "ru", "zh", "de", "fr", "ja"];
-  var NAV_TITLES = {"en": "SOS Emergency Signal", "tr": "SOS Acil Sinyal", "ar": "إشارة SOS للطوارئ", "es": "Señal de Emergencia SOS", "pt": "Sinal de Emergência SOS", "ru": "Аварийный сигнал SOS", "zh": "SOS紧急求救信号", "de": "SOS Notsignal", "fr": "Signal d'Urgence SOS", "ja": "SOS緊急信号"};
-  var KEY = "sos6-lang";
-
-  function activate(code){
-    if(!SUPPORTED.includes(code)) code = "en";
-    document.querySelectorAll(".lang-section").forEach(function(el){
-      el.classList.remove("visible");
-    });
-    var sec = document.getElementById("lang-" + code);
-    if(sec) sec.classList.add("visible");
-    document.querySelectorAll(".lang-btn").forEach(function(btn){
-      btn.classList.toggle("active", btn.dataset.lang === code);
-    });
-    document.documentElement.lang = code;
-    if(sec) document.documentElement.dir = sec.getAttribute("dir") || "ltr";
-    var nt = document.getElementById("nav-title");
-    if(nt) nt.textContent = NAV_TITLES[code] || NAV_TITLES["en"];
-    try{ localStorage.setItem(KEY, code); } catch(e){}
+  var btns=document.querySelectorAll('.lb');
+  var secs=document.querySelectorAll('.ls');
+  var LANGS=[["en", "tr", "ar", "es", "pt", "ru", "zh", "de", "fr", "ja"]];
+  var KEY='sos-signal-lng';
+  function show(code){
+    secs.forEach(function(s){s.classList.remove('show')});
+    btns.forEach(function(b){b.classList.remove('on')});
+    var s=document.getElementById('l-'+code);
+    var b=document.querySelector('.lb[data-lang="'+code+'"]');
+    if(s){s.classList.add('show');document.documentElement.lang=code;document.documentElement.dir=s.dataset.dir||'ltr';}
+    if(b)b.classList.add('on');
+    var nt=document.getElementById('nav-t');
+    if(nt)nt.textContent=s?s.dataset.title:'';
+    try{localStorage.setItem(KEY,code);}catch(e){}
   }
-
-  document.querySelectorAll(".lang-btn").forEach(function(btn){
-    btn.addEventListener("click", function(){ activate(btn.dataset.lang); });
-  });
-
-  var saved = null;
-  try{ saved = localStorage.getItem(KEY); } catch(e){}
-  var br = (navigator.language || "en").split("-")[0];
-  activate(SUPPORTED.includes(saved) ? saved : SUPPORTED.includes(br) ? br : "en");
-
-  if("serviceWorker" in navigator){
-    window.addEventListener("load", function(){
-      navigator.serviceWorker.register("./sw.js").catch(function(){});
-    });
-  }
+  btns.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.lang);});});
+  var sv=null;try{sv=localStorage.getItem(KEY);}catch(e){}
+  var br=(navigator.language||'en').split('-')[0];
+  show(LANGS.indexOf(sv)>-1?sv:LANGS.indexOf(br)>-1?br:'en');
+  if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});
 })();
-
-
-// SOS Audio
-var sosRunning=false,audioCtx=null,wakeLock=null,flashTimer=null;
-function getCtx(){if(!audioCtx||audioCtx.state==="closed")audioCtx=new(window.AudioContext||window.webkitAudioContext)();return audioCtx;}
-function beep(freq,dur,vol){var ctx=getCtx(),osc=ctx.createOscillator(),g=ctx.createGain();osc.connect(g);g.connect(ctx.destination);osc.type="sine";osc.frequency.value=freq;g.gain.setValueAtTime(0,ctx.currentTime);g.gain.linearRampToValueAtTime(vol,ctx.currentTime+.005);g.gain.setValueAtTime(vol,ctx.currentTime+dur-.01);g.gain.linearRampToValueAtTime(0,ctx.currentTime+dur);osc.start();osc.stop(ctx.currentTime+dur+.01);}
-function playSOS(){if(!sosRunning)return;var spd=1,vol=.85,freq=880,dot=.1/spd,dash=.3/spd,gap=.07/spd,lg=.25/spd,wg=.75/spd;var ctx=getCtx();var t0=ctx.currentTime+.05;function sb(d){var o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.type="sine";o.frequency.value=freq;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.005);g.gain.setValueAtTime(vol,t0+d-.01);g.gain.linearRampToValueAtTime(0,t0+d);o.start(t0);o.stop(t0+d+.01);t0+=d+gap;}[dot,dot,dot].forEach(sb);t0+=lg;[dash,dash,dash].forEach(sb);t0+=lg;[dot,dot,dot].forEach(sb);t0+=wg;var delay=(t0-ctx.currentTime)*1000;setTimeout(function(){if(sosRunning)playSOS();},delay);}
-async function startSOS(){if(sosRunning)return;if(!window.AudioContext&&!window.webkitAudioContext)return;sosRunning=true;var btns=document.querySelectorAll(".sos-start");btns.forEach(function(b){b.classList.add("active");b.setAttribute("aria-pressed","true");});try{wakeLock=await navigator.wakeLock.request("screen");}catch(e){}playSOS();if(navigator.vibrate)navigator.vibrate([100,80,100,80,100,200,300,80,300,80,300,200,100,80,100,80,100]);}
-function stopSOS(){sosRunning=false;if(wakeLock){wakeLock.release().catch(function(){});wakeLock=null;}if(audioCtx){audioCtx.close().catch(function(){});audioCtx=null;}if(navigator.vibrate)navigator.vibrate(0);var btns=document.querySelectorAll(".sos-start");btns.forEach(function(b){b.classList.remove("active");b.setAttribute("aria-pressed","false");});stopFlash();}
-document.querySelectorAll(".sos-start").forEach(function(b){b.addEventListener("click",function(){if(sosRunning)stopSOS();else startSOS();});});
-document.querySelectorAll(".sos-stop").forEach(function(b){b.addEventListener("click",stopSOS);});
-function startFlash(){var SOS=[1,0,1,0,1,0,0,1,1,0,1,1,0,1,1,0,0,1,0,1,0,1,0,0,0];var i=0;clearInterval(flashTimer);flashTimer=setInterval(function(){var on=SOS[i];document.body.style.background=on?"#fff":"#000";i=(i+1)%SOS.length;},190);}
-function stopFlash(){clearInterval(flashTimer);document.body.style.background="";}
-document.querySelectorAll(".flash-btn").forEach(function(b){b.addEventListener("click",function(){if(flashTimer)stopFlash();else startFlash();});});
-function speakMessage(msgId){if(!window.speechSynthesis)return;window.speechSynthesis.cancel();var el=document.getElementById(msgId);if(!el)return;var u=new SpeechSynthesisUtterance(el.value||el.textContent);window.speechSynthesis.speak(u);}
-function copyGPS(){if(!navigator.geolocation){alert("GPS not available");return;}navigator.geolocation.getCurrentPosition(function(p){var c=p.coords.latitude.toFixed(6)+", "+p.coords.longitude.toFixed(6);navigator.clipboard?navigator.clipboard.writeText(c).then(function(){alert("Copied: "+c);}):alert(c);},function(){alert("Location unavailable");});}
-document.querySelectorAll(".gps-btn").forEach(function(b){b.addEventListener("click",copyGPS);});
-
 </script>
-</body></html>
+</body>
+</html>
