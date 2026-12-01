@@ -1,6 +1,6 @@
 # SOS Emergency Signal
 
-> Offline · Audio Morse Code · Screen Flash · Speech · 10 Languages · PWA
+> Free · Ad-free · Offline · 10 Languages · PWA · No Tracking · MIT
 
 Browser-based emergency distress tool that works without internet.
 
@@ -8,20 +8,29 @@ Browser-based emergency distress tool that works without internet.
 
 **[mustafa-soylu-full-stack-developer.github.io/sos-signal](https://mustafa-soylu-full-stack-developer.github.io/sos-signal/)**
 
+## Languages
+
+English · Türkçe · العربية · Español · Português · Русский · 中文 · Deutsch · Français · 日本語
+
 ## Features
 
 | Feature | Description |
 |---------|-------------|
-| Audio SOS | Continuous morse code (···---···) via Web Audio API |
-| Screen Flash | 5Hz alternating flash visible at distance and in darkness |
-| Speech Synthesis | Device voice broadcasts your custom help message |
-| GPS Location | Coordinates copied to clipboard for sharing |
+| Audio SOS | Continuous morse code (···---···) via Web Audio API with clean attack/release |
+| Wake Lock | Screen stays on while SOS is active — no interruption |
 | Vibration | Haptic SOS pattern on supported devices |
-| Wake Lock | Screen stays on while SOS is active |
+| Screen Flash | SOS pattern — alternating white/black, visible at distance |
+| Speech Synthesis | Device voice broadcasts your custom message in device language |
+| GPS Location | Coordinates copied to clipboard via Geolocation API |
+| Volume & Speed | Adjustable signal parameters |
+| PWA Install | "Add to Home Screen" banner with beforeinstallprompt |
+| iOS Support | apple-mobile-web-app-capable meta tags |
+| GitHub Actions CI | Automatic deployment on push |
 
-## Languages
+## Privacy
 
-English · Turkce · Arabic · Espanol · Portugues · Russian · Chinese · Deutsch · Francais · Japanese
+No ads · No tracking · No data collection · No server communication
+Language preference stored in localStorage only.
 
 ## Developer
 
