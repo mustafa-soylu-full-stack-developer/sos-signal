@@ -1,0 +1,77 @@
+SITE_ADI SOS Signal
+TEMA sos
+ICON 🚨
+DILLER tr, en, de, fr, ar, ja
+REPO_URL https://github.com/mustafa-soylu-full-stack-developer/sos-signal
+
+NAV_ITEM SOS | #sos
+NAV_ITEM Morse | #morse
+NAV_ITEM Numaralar | #numaralar
+NAV_ITEM Konum | #konum
+
+BOLUM_BASI hero
+BASLIK Acil İletişim & Sinyal Rehberi
+
+LANG_BASLA tr
+METIN SOS sinyali, Morse kodu, uluslararası acil numaralar, konum bildirimi. Teknoloji çalışmadığında bile iletişim kurmanın yolları. İnternetsiz çalışır.
+LANG_BITIS
+
+LANG_BASLA en
+METIN SOS signal, Morse code, international emergency numbers, location reporting. Ways to communicate even when technology fails. Works offline.
+LANG_BITIS
+
+UYARI Aktif acil durumda önce 112'yi arayın. Bu rehber iletişim kesildiğinde kullanılmak içindir.
+
+DUGME 🚨 Sinyalleri Öğren | #sos | primary
+PWA_YUKLE Telefonuna Yükle — Çevrimdışı Çalışır
+
+BOLUM_SONU
+
+BOLUM_BASI sos
+ALT_BASLIK 📡 SOS Sinyali
+
+BILGI SOS: · · · — — — · · · — 3 kısa, 3 uzun, 3 kısa. Dil gerektirmez, evrenseldir.
+
+TABLO Yöntem | Nasıl | Uzaklık
+SATIR Ses | 3 kısa + 3 uzun + 3 kısa düdük (1dk ara) | Birkaç km
+SATIR Işık | Fener/ayna aynı ritimde | 10+ mil
+SATIR Görsel | Açık alanda 3+ metre SOS yaz | Hava araçları
+SATIR Duman | 3 ateş üçgen düzeninde | Hava araçları
+SATIR Radyo | VHF Kanal 16 / 121.5 MHz MAYDAY | Küresel
+
+BOLUM_SONU
+
+BOLUM_BASI morse
+ALT_BASLIK 🔤 Morse Kodu — Temel Harfler
+
+TABLO Harf | Morse | Harf | Morse
+SATIR A | ·— | N | —·
+SATIR B | —··· | O | ———
+SATIR E | · | R | ·—·
+SATIR I | ·· | S | ···
+SATIR K | —·— | T | —
+SATIR M | —— | U | ··—
+SATIR 1 | ·———— | 0 | —————
+SATIR SOS | ···———··· | MAYDAY | sesli acil
+
+BOLUM_SONU
+
+BOLUM_BASI numaralar
+ALT_BASLIK 🌍 Acil Numaralar
+
+TABLO Ülke | Acil | Polis | İtfaiye
+SATIR 🇹🇷 Türkiye | 112 | 155 | 110
+SATIR 🇺🇸 ABD/Kanada | 911 | 911 | 911
+SATIR 🇬🇧 İngiltere | 999 | 999 | 999
+SATIR 🇩🇪 Almanya | 112 | 110 | 112
+SATIR 🇫🇷 Fransa | 15/17/18 | 17 | 18
+SATIR 🇦🇺 Avustralya | 000 | 000 | 000
+SATIR 🇯🇵 Japonya | 110/119 | 110 | 119
+SATIR 🌍 Evrensel | 112 | — | —
+
+BILGI 112 — dünyanın çoğu ülkesinde çalışır, PIN gerekmez, roaming'de de aktif.
+
+BOLUM_SONU
+
+PAYLAS https://mustafa-soylu-full-stack-developer.github.io/sos-signal/
+FOOTER
