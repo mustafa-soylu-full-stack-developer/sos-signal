@@ -1,96 +1,83 @@
-# SOS Emergency Signal
+# 🚨 SOS Signal — Emergency Communication Guide
 
-> Free · Ad-free · Offline · 10 Languages · PWA · No Tracking · MIT
+[![License](https://img.shields.io/badge/license-MIT-green)](#) [![PWA](https://img.shields.io/badge/PWA-offline--ready-red)](#) [![Languages](https://img.shields.io/badge/languages-6-blue)](#)
 
-Browser-based emergency distress tool that works without internet.
-
-## Live Site
-
-**[mustafa-soylu-full-stack-developer.github.io/sos-signal](https://mustafa-soylu-full-stack-developer.github.io/sos-signal/)**
-
-## Languages
-
-English · Türkçe · العربية · Español · Português · Русский ·  · Deutsch · Français ·
-
-## Features
-
-| Feature | Description |
-|---------|-------------|
-| Audio SOS | Continuous morse code (···---···) via Web Audio API with clean attack/release |
-| Wake Lock | Screen stays on while SOS is active — no interruption |
-| Vibration | Haptic SOS pattern on supported devices |
-| Screen Flash | SOS pattern — alternating white/black, visible at distance |
-| Speech Synthesis | Device voice broadcasts your custom message in device language |
-| GPS Location | Coordinates copied to clipboard via Geolocation API |
-| Volume & Speed | Adjustable signal parameters |
-| PWA Install | "Add to Home Screen" banner with beforeinstallprompt |
-| iOS Support | apple-mobile-web-app-capable meta tags |
-| GitHub Actions CI | Automatic deployment on push |
-
-## Privacy
-
-No ads · No tracking · No data collection · No server communication
-Language preference stored in localStorage only.
-
-## Developer
-
-**Mustafa SOYLU**
-[![GitHub](https://img.shields.io/badge/GitHub-mustafa-soylu-full-stack-developer-black?style=flat&logo=github)](https://github.com/mustafa-soylu-full-stack-developer)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Mustafa%20SOYLU-0077B5?style=flat&logo=linkedin)](https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/)
-[![X](https://img.shields.io/badge/X-mustafasoylu-000?style=flat&logo=x)](https://x.com/mustafasoylu)
-
-> Technology should serve people, not exploit them. Built for humanity. Free forever.
-
-
-## Available in 10 Languages / 10 Dilde Mevcut
-
-| Language | Live Site |
-|----------|-----------|
-| English | [https://mustafa-soylu-full-stack-developer.github.io/sos-signal/](https://mustafa-soylu-full-stack-developer.github.io/sos-signal/) |
-| Türkçe | [https://mustafa-soylu-full-stack-developer.github.io/sos-signal/](https://mustafa-soylu-full-stack-developer.github.io/sos-signal/) |
-| العربية | [https://mustafa-soylu-full-stack-developer.github.io/sos-signal/](https://mustafa-soylu-full-stack-developer.github.io/sos-signal/) |
-| Español | [https://mustafa-soylu-full-stack-developer.github.io/sos-signal/](https://mustafa-soylu-full-stack-developer.github.io/sos-signal/) |
-| Português | [https://mustafa-soylu-full-stack-developer.github.io/sos-signal/](https://mustafa-soylu-full-stack-developer.github.io/sos-signal/) |
-| Русский | [https://mustafa-soylu-full-stack-developer.github.io/sos-signal/](https://mustafa-soylu-full-stack-developer.github.io/sos-signal/) |
-| 中文 | [https://mustafa-soylu-full-stack-developer.github.io/sos-signal/](https://mustafa-soylu-full-stack-developer.github.io/sos-signal/) |
-| Deutsch | [https://mustafa-soylu-full-stack-developer.github.io/sos-signal/](https://mustafa-soylu-full-stack-developer.github.io/sos-signal/) |
-| Français | [https://mustafa-soylu-full-stack-developer.github.io/sos-signal/](https://mustafa-soylu-full-stack-developer.github.io/sos-signal/) |
-| 日本語 | [https://mustafa-soylu-full-stack-developer.github.io/sos-signal/](https://mustafa-soylu-full-stack-developer.github.io/sos-signal/) |
-
-The site auto-detects your browser language. Click the language selector to switch manually.
+> **[🌐 Canlı Site / Live Site](https://mustafa-soylu-full-stack-developer.github.io/sos-signal/)** · [GitHub](https://github.com/mustafa-soylu-full-stack-developer/sos-signal) · [Issues](https://github.com/mustafa-soylu-full-stack-developer/sos-signal/issues)
 
 ---
 
-**Türkçe:** Site tarayıcı dilinizi otomatik algılar. Dil değiştirici ile manuel olarak değiştirebilirsiniz.
+## Türkçe
 
-**العربية:** يكتشف الموقع لغة متصفحك تلقائيًا. استخدم محدد اللغة للتغيير يدويًا.
+Acil iletişim rehberi: Morse kodu, SOS sinyali, uluslararası acil numaralar, konum bildirimi. İnternetsiz çalışır.
 
-**Español:** El sitio detecta automáticamente el idioma de tu navegador.
+### Özellikler
 
-**Português:** O site detecta automaticamente o idioma do seu navegador.
+- Morse kodu tam alfabe tablosu
+- SOS sinyal yöntemleri (ses, ışık, görsel, duman)
+- Uluslararası acil numaralar (20+ ülke)
+- Konum belirleme: GPS, What3Words, Plus Codes
+- 6 dil: TR, EN, DE, FR, AR, JA
+- PWA — İnternetsiz çalışır
 
-**Русский:** Сайт автоматически определяет язык браузера.
+### Kurulum / Kullanım
 
-**中文:** 网站自动检测您的浏览器语言。
+```bash
+# Canlı site: https://mustafa-soylu-full-stack-developer.github.io/sos-signal/
+# Telefona yüklemek için: Chrome → ⋮ → Ana ekrana ekle
+```
 
-**Deutsch:** Die Website erkennt Ihre Browsersprache automatisch.
+---
 
-**Français:** Le site détecte automatiquement la langue de votre navigateur.
+## English
 
-**日本語:** サイトはブラウザの言語を自動的に検出します。
+Emergency communication guide: Morse code, SOS signal, international emergency numbers, location reporting. Works offline.
 
-## Contribute
+### Features
 
-This project is open to contributions — improvements, translations, corrections, and new ideas are welcome.
+- Full Morse code alphabet table
+- SOS signaling methods (sound, light, visual, smoke)
+- International emergency numbers (20+ countries)
+- Location: GPS, What3Words, Plus Codes
+- 6 languages: TR, EN, DE, FR, AR, JA
+- PWA — works offline
 
-**How it works:**
+### Quick Start
 
-1. Open a contribution proposal via GitHub Issues:
-   [Submit a proposal](https://github.com/mustafa-soylu-full-stack-developer/sos-signal/issues/new?labels=contribution&title=%5BCONTRIBUTION%5D+&template=contribution.md&assignees=mustafa-soylu-full-stack-developer)
-2. Describe your idea clearly — what, why, and how
-3. We review and respond
-4. If approved, you can open a pull request
+```bash
+# Canlı site: https://mustafa-soylu-full-stack-developer.github.io/sos-signal/
+# Telefona yüklemek için: Chrome → ⋮ → Ana ekrana ekle
+```
 
-All proposals are reviewed by **Mustafa SOYLU** before any changes go live.
+---
 
-> This project is built for humanity. Quality and accuracy matter more than speed.
+## 📱 PWA — Cihazına Yükle / Install on Device
+
+| Platform | Adımlar |
+|----------|---------|
+| 🤖 Android | Chrome → ⋮ → Ana ekrana ekle |
+| 🍎 iPhone/iPad | Safari → Paylaş ↑ → Ana Ekrana Ekle |
+| 💻 Windows/Mac | Chrome/Edge → ⊕ adres çubuğu → Yükle |
+
+İnternetsiz çalışır · Reklam yok · Veri toplanmaz · MIT lisansı
+
+---
+
+## 🤝 Katkı / Contributing
+
+Öneri, hata bildirimi veya katkı için:
+
+- **[💡 Öneri Gönder / Suggest an improvement](https://github.com/mustafa-soylu-full-stack-developer/sos-signal/issues/new?template=suggestion.md)**
+- **[🐛 Hata Bildir / Report a bug](https://github.com/mustafa-soylu-full-stack-developer/sos-signal/issues/new?template=bug_report.md)**
+- Pull Request: `main` branch'ine gönderin, CI geçmeli
+
+---
+
+## 📬 İletişim / Contact
+
+[![GitHub](https://img.shields.io/badge/GitHub-mustafa--soylu--full--stack--developer-black?logo=github)](https://github.com/mustafa-soylu-full-stack-developer)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Mustafa%20SOYLU-0077B5?logo=linkedin)](https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/)
+[![X](https://img.shields.io/badge/X-mustafasoylu-black?logo=x)](https://x.com/mustafasoylu)
+
+---
+
+<sub>Mustafa SOYLU tarafından insanlık adına ücretsiz geliştirilmiştir. / Developed free of charge by Mustafa SOYLU for the benefit of everyone.</sub>
