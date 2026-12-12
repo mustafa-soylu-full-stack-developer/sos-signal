@@ -1,83 +1,96 @@
-# 🚨 SOS Signal — Emergency Communication Guide
+# SOS Signal — Acil Iletisim Rehberi
 
-[![License](https://img.shields.io/badge/license-MIT-green)](#) [![PWA](https://img.shields.io/badge/PWA-offline--ready-red)](#) [![Languages](https://img.shields.io/badge/languages-6-blue)](#)
+> Emergency communication guide — Morse code, SOS signal, international numbers — 6 languages, PWA
 
-> **[🌐 Canlı Site / Live Site](https://mustafa-soylu-full-stack-developer.github.io/sos-signal/)** · [GitHub](https://github.com/mustafa-soylu-full-stack-developer/sos-signal) · [Issues](https://github.com/mustafa-soylu-full-stack-developer/sos-signal/issues)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://python.org)
+[![SYL](https://img.shields.io/badge/language-SYL-cyan.svg)](https://github.com/mustafa-soylu-full-stack-developer/syl)
+[![Live](https://img.shields.io/badge/live-GitHub%20Pages-green.svg)](https://mustafa-soylu-full-stack-developer.github.io/sos-signal/)
+
+**[Canli Site / Live Site](https://mustafa-soylu-full-stack-developer.github.io/sos-signal/)** — [GitHub](https://github.com/mustafa-soylu-full-stack-developer/sos-signal) — [Issues](https://github.com/mustafa-soylu-full-stack-developer/sos-signal/issues)
 
 ---
 
-## Türkçe
+## Turkce
 
-Acil iletişim rehberi: Morse kodu, SOS sinyali, uluslararası acil numaralar, konum bildirimi. İnternetsiz çalışır.
+Acil iletisim rehberi. Morse kodu tam alfabe tablosu, SOS sinyal yontemleri (ses, isik, gorsel, duman), 20+ ulke acil numaralari, konum bildirimi (GPS, What3Words). Teknoloji calismadığında iletisim kurmanin yollari.
 
-### Özellikler
+### Ozellikler
 
 - Morse kodu tam alfabe tablosu
-- SOS sinyal yöntemleri (ses, ışık, görsel, duman)
-- Uluslararası acil numaralar (20+ ülke)
-- Konum belirleme: GPS, What3Words, Plus Codes
-- 6 dil: TR, EN, DE, FR, AR, JA
-- PWA — İnternetsiz çalışır
+- SOS sinyal yontemleri (ses, isik, gorsel, duman)
+- 20+ ulke acil numaralari
+- Konum: GPS, What3Words, Plus Codes
+- 6 dil destegi
+- Internetsiz calisir, PWA
 
-### Kurulum / Kullanım
+### Kurulum
 
 ```bash
-# Canlı site: https://mustafa-soylu-full-stack-developer.github.io/sos-signal/
-# Telefona yüklemek için: Chrome → ⋮ → Ana ekrana ekle
+# Canli site — telefona yukle:
+# https://mustafa-soylu-full-stack-developer.github.io/sos-signal/
+
+git clone https://github.com/mustafa-soylu-full-stack-developer/sos-signal.git
 ```
 
 ---
 
 ## English
 
-Emergency communication guide: Morse code, SOS signal, international emergency numbers, location reporting. Works offline.
+Emergency communication guide. Full Morse code alphabet, SOS signaling methods (sound, light, visual, smoke), 20+ country emergency numbers, location reporting (GPS, What3Words). Ways to communicate when technology fails.
 
 ### Features
 
 - Full Morse code alphabet table
 - SOS signaling methods (sound, light, visual, smoke)
-- International emergency numbers (20+ countries)
+- 20+ country emergency numbers
 - Location: GPS, What3Words, Plus Codes
-- 6 languages: TR, EN, DE, FR, AR, JA
-- PWA — works offline
-
-### Quick Start
-
-```bash
-# Canlı site: https://mustafa-soylu-full-stack-developer.github.io/sos-signal/
-# Telefona yüklemek için: Chrome → ⋮ → Ana ekrana ekle
-```
+- 6 language support
+- Works offline, PWA
 
 ---
 
-## 📱 PWA — Cihazına Yükle / Install on Device
+## SYL Ekosistemi
 
-| Platform | Adımlar |
-|----------|---------|
-| 🤖 Android | Chrome → ⋮ → Ana ekrana ekle |
-| 🍎 iPhone/iPad | Safari → Paylaş ↑ → Ana Ekrana Ekle |
-| 💻 Windows/Mac | Chrome/Edge → ⊕ adres çubuğu → Yükle |
+Bu proje SYL programlama dili ekosistemi ile geliştirilmiştir.
 
-İnternetsiz çalışır · Reklam yok · Veri toplanmaz · MIT lisansı
-
----
-
-## 🤝 Katkı / Contributing
-
-Öneri, hata bildirimi veya katkı için:
-
-- **[💡 Öneri Gönder / Suggest an improvement](https://github.com/mustafa-soylu-full-stack-developer/sos-signal/issues/new?template=suggestion.md)**
-- **[🐛 Hata Bildir / Report a bug](https://github.com/mustafa-soylu-full-stack-developer/sos-signal/issues/new?template=bug_report.md)**
-- Pull Request: `main` branch'ine gönderin, CI geçmeli
+| Modül | Aciklama |
+|-------|----------|
+| [SYL](https://github.com/mustafa-soylu-full-stack-developer/syl) | Iki dilli programlama dili (TR/EN) |
+| [SylSir v2](https://github.com/mustafa-soylu-full-stack-developer/sylsir) | RSA-4096 + AES-256-GCM sifreleme |
+| [SylDamga v2](https://github.com/mustafa-soylu-full-stack-developer/syldamga) | QR kod, steganografi, Orhun |
+| [SylAmbar](https://github.com/mustafa-soylu-full-stack-developer/sylambar) | JSON belge veritabani |
+| [SylOz](https://github.com/mustafa-soylu-full-stack-developer/syloz) | SHA-256/512/BLAKE2b ozet motoru |
+| [SylGor](https://github.com/mustafa-soylu-full-stack-developer/sylgor) | .syl → HTML5 donusturucu |
 
 ---
 
-## 📬 İletişim / Contact
+## PWA — Cihazina Yukle / Install on Device
 
-[![GitHub](https://img.shields.io/badge/GitHub-mustafa--soylu--full--stack--developer-black?logo=github)](https://github.com/mustafa-soylu-full-stack-developer)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Mustafa%20SOYLU-0077B5?logo=linkedin)](https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/)
-[![X](https://img.shields.io/badge/X-mustafasoylu-black?logo=x)](https://x.com/mustafasoylu)
+| Platform | Steps |
+|----------|-------|
+| Android | Chrome → menu → Add to Home Screen |
+| iPhone/iPad | Safari → Share → Add to Home Screen |
+| Windows/Mac | Chrome/Edge → address bar icon → Install |
+
+Internetsiz calisir · Reklam yok · Veri toplanmaz · MIT lisansi
 
 ---
 
-<sub>Mustafa SOYLU tarafından insanlık adına ücretsiz geliştirilmiştir. / Developed free of charge by Mustafa SOYLU for the benefit of everyone.</sub>
+## Katki / Contributing
+
+- [Oneri Gonder / Suggest an improvement](https://github.com/mustafa-soylu-full-stack-developer/sos-signal/issues/new?template=suggestion.md)
+- [Hata Bildir / Report a bug](https://github.com/mustafa-soylu-full-stack-developer/sos-signal/issues/new?template=bug_report.md)
+- Pull Request: `main` branch'ine gonderin, CI gecmeli
+
+---
+
+## Iletisim / Contact
+
+[![GitHub](https://img.shields.io/badge/GitHub-mustafa-soylu-full-stack-developer-black.svg?logo=github)](https://github.com/mustafa-soylu-full-stack-developer)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Mustafa%20SOYLU-0077B5.svg?logo=linkedin)](https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/)
+[![X](https://img.shields.io/badge/X-mustafasoylu-black.svg?logo=x)](https://x.com/mustafasoylu)
+
+---
+
+<sub>Mustafa SOYLU tarafindan insanlik adina ucretsiz gelistirilmistir. / Developed free of charge by Mustafa SOYLU for the benefit of everyone.</sub>
