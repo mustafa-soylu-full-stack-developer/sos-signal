@@ -1,18 +1,19 @@
 {
-  "name": "Sos Signal",
-  "short_name": "Sos",
-  "description": "Sos Signal — SYL Ekosistemi",
+  "name": "SOS Signal",
+  "short_name": "SOSSignal",
+  "description": "Acil iletisim rehberi — Morse, 6 dil, offline",
   "start_url": "/sos-signal/",
   "scope": "/sos-signal/",
   "display": "standalone",
   "background_color": "#0a0000",
   "theme_color": "#dc2626",
+  "lang": "tr",
   "icons": [
     {
       "src": "logo.png",
       "sizes": "any",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }
