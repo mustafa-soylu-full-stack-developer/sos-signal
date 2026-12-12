@@ -1,18 +1,17 @@
 {
-  "name": "SOS Signal",
-  "short_name": "SOS",
-  "description": "SOS Signal — SYL Ekosistemi",
+  "name": "Sos Signal",
+  "short_name": "Sos",
+  "description": "Sos Signal — SYL Ekosistemi",
   "start_url": "/sos-signal/",
   "scope": "/sos-signal/",
   "display": "standalone",
   "background_color": "#0a0000",
-  "theme_color": "#0a0000",
-  "lang": "tr",
+  "theme_color": "#dc2626",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9A%A8%3C/text%3E%3C/svg%3E",
+      "src": "logo.png",
       "sizes": "any",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "any"
     }
   ]
